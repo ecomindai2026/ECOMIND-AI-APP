@@ -1,0 +1,2892 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https://tile.openstreetmap.org https://*.basemaps.cartocdn.com; media-src blob:; connect-src https://api.groq.com https://generativelanguage.googleapis.com https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Eco Mind AI</title>
+<meta name="description" content="Eco Mind AI — AI waste scanner, recycling guide, reuse ideas and eco challenges (Arabic / English).">
+<meta name="theme-color" content="#1f8a5b">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMxZjhhNWIiLz48cGF0aCBkPSJNMzIgMTJjMTAgNiAxNiAxNCAxNiAyNGExNiAxNiAwIDAgMS0zMiAwYzAtMTAgNi0xOCAxNi0yNHoiIGZpbGw9IiM4ZmUwYTgiLz48cGF0aCBkPSJNMzIgMjB2MzBNMzIgMzRsLTgtN00zMiA0MGw4LTciIHN0cm9rZT0iIzE0NWMzYyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjE4IiByPSI2IiBmaWxsPSIjMmI4YmQ2Ii8+PHBhdGggZD0iTTQzIDE4aDZNNDYgMTV2NiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvc3ZnPgo=" type="image/svg+xml">
+<style>
+/* Eco Mind AI — mobile-first, RTL/LTR aware (logical properties), light/dark themes */
+:root {
+  --bg: #f4faf6; --surface: #ffffff; --text: #17312a; --muted: #5d7068; --line: #d9e8df;
+  --primary: #1f8a5b; --primary-ink: #ffffff; --primary-soft: #e3f4ea; --danger: #c43d3d; --warn-bg: #fff6e0; --warn-ink: #7a5200;
+  --ai: #2b6fd6; --ai-soft: #e7f0ff; --demo: #a2560c; --demo-soft: #fff1dc;
+  --radius: 14px; --shadow: 0 2px 10px rgba(20, 60, 40, .08);
+  --font: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+  font-size: 16px;
+}
+:root[data-text="large"] { font-size: 19px; }
+:root[data-theme="dark"] {
+  --bg: #0f1a16; --surface: #17251f; --text: #e5f2ea; --muted: #9fb5aa; --line: #2a3d34;
+  --primary: #3fbf84; --primary-ink: #06140e; --primary-soft: #1d3a2d; --warn-bg: #3a2f12; --warn-ink: #ffd889;
+  --ai-soft: #18294a; --demo-soft: #3a2914; --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #0f1a16; --surface: #17251f; --text: #e5f2ea; --muted: #9fb5aa; --line: #2a3d34;
+    --primary: #3fbf84; --primary-ink: #06140e; --primary-soft: #1d3a2d; --warn-bg: #3a2f12; --warn-ink: #ffd889;
+    --ai-soft: #18294a; --demo-soft: #3a2914; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+a { color: var(--primary); }
+h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
+h2 { font-size: 1.15rem; margin: 1rem 0 .5rem; }
+h3 { font-size: 1.02rem; margin: .8rem 0 .3rem; }
+h4 { font-size: .95rem; margin: .6rem 0 .2rem; }
+.muted { color: var(--muted); } .small { font-size: .86rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: -999px; } .skip:focus { inset-inline-start: 8px; top: 8px; z-index: 99; background: var(--surface); padding: 6px; }
+:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+
+/* layout */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .55rem max(.9rem, env(safe-area-inset-left)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; }
+.top-actions { display: flex; align-items: center; gap: .5rem; }
+.net { font-size: .75rem; } .net.on { color: var(--primary); } .net.off { color: var(--danger); }
+.syncbadge { font-size: .8rem; }
+main { max-width: 860px; margin: 0 auto; padding: 1rem 1rem calc(5.5rem + env(safe-area-inset-bottom)); outline: none; }
+.bottomnav { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.bottomnav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: .45rem .1rem; text-decoration: none; color: var(--muted); font-size: .72rem; min-height: 52px; }
+.bottomnav a.active { color: var(--primary); font-weight: 700; }
+.bottomnav .ni { font-size: 1.25rem; line-height: 1; }
+@media (min-width: 900px) {
+  #app { display: flex; flex-direction: column; min-height: 100vh; }
+  .topbar { order: 0; } .bottomnav { order: 1; } main { order: 2; width: 100%; }
+  .bottomnav { position: sticky; top: 53px; bottom: auto; width: 100%; max-width: 860px; margin: 0 auto; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+  .bottomnav a { flex-direction: row; justify-content: center; font-size: .9rem; gap: .4rem; }
+  main { padding-bottom: 2rem; }
+}
+
+/* components */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin: .8rem 0; box-shadow: var(--shadow); border-top: 4px solid var(--line); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 44px; }
+.btn:hover { border-color: var(--primary); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-big { width: 100%; padding: .85rem 1rem; font-size: 1.05rem; margin: .6rem 0; }
+.btn-small { min-height: 36px; padding: .35rem .8rem; font-size: .88rem; }
+.btn-link { background: none; border: 0; color: var(--primary); text-decoration: underline; min-height: 36px; }
+.linklike { color: var(--primary); text-decoration: underline; cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; align-items: center; }
+.stack { display: grid; gap: .55rem; }
+.icon-btn { background: none; border: 1px solid var(--line); border-radius: 50%; width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer; color: #e0a800; flex-shrink: 0; }
+.pagehead { display: flex; align-items: center; gap: .6rem; }
+.back { font-size: 1.4rem; text-decoration: none; padding: .2rem .5rem; }
+.hero { text-align: center; padding: 1rem .5rem; background: linear-gradient(160deg, var(--primary-soft), transparent); border-radius: var(--radius); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; text-align: center; }
+.stat strong { display: block; font-size: 1.5rem; color: var(--primary); } .stat span { font-size: .8rem; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .9rem .4rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); text-decoration: none; color: var(--text); text-align: center; font-size: .9rem; font-weight: 600; min-height: 92px; }
+.tile .ti { font-size: 1.8rem; }
+.activity { list-style: none; padding: 0; margin: 0; } .activity li { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.bullets, .steps { padding-inline-start: 1.3rem; margin: .2rem 0; } .steps li, .bullets li { margin: .2rem 0; }
+.tip { background: var(--primary-soft); padding: .55rem .75rem; border-radius: 10px; }
+.warn-box { background: var(--warn-bg); color: var(--warn-ink); padding: .6rem .8rem; border-radius: 10px; }
+.empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
+
+/* scanner */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--line); padding: 4px; border-radius: 999px; margin: .4rem 0 .8rem; }
+.seg button { border: 0; background: transparent; padding: .55rem .5rem; border-radius: 999px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; min-height: 42px; }
+.seg button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.ai-status { font-size: .88rem; padding: .45rem .7rem; border-radius: 10px; background: var(--line); }
+.ai-status.ok { background: var(--primary-soft); } .ai-status.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.preview { position: relative; display: grid; place-items: center; min-height: 200px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.preview img, .preview video { max-height: 360px; width: 100%; object-fit: contain; }
+.preview .capture { position: absolute; bottom: .7rem; }
+.loading { display: flex; align-items: center; gap: .6rem; justify-content: center; padding: 1rem; color: var(--muted); }
+.spin { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+.samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.sample { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+.sample img { border-radius: 10px; }
+.demo-banner { background: var(--demo-soft); color: var(--demo); border: 2px dashed var(--demo); font-weight: 800; padding: .5rem .7rem; border-radius: 10px; text-align: center; letter-spacing: .02em; }
+.ai-banner { background: var(--ai-soft); color: var(--ai); font-weight: 700; padding: .5rem .7rem; border-radius: 10px; font-size: .9rem; }
+.result.is-demo { border-top-color: var(--demo); } .result.is-ai { border-top-color: var(--ai); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: .8rem 0; }
+.facts dt { font-weight: 700; color: var(--muted); } .facts dd { margin: 0; }
+.error-card { background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--radius); padding: .9rem 1rem; margin: .8rem 0; }
+.error-card h3 { margin-top: 0; }
+
+/* guide & ideas */
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.cat { display: flex; flex-direction: column; gap: .2rem; padding: .9rem; background: var(--surface); border: 1px solid var(--line); border-inline-start: 6px solid var(--c); border-radius: var(--radius); text-decoration: none; color: var(--text); }
+.cat .ci { font-size: 1.8rem; }
+.chips { display: flex; gap: .4rem; overflow-x: auto; padding: .3rem 0 .6rem; scrollbar-width: thin; }
+.chip { flex-shrink: 0; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font: inherit; font-size: .88rem; cursor: pointer; }
+.chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.ideas { display: grid; gap: .7rem; }
+.idea { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; }
+.idea header { display: flex; justify-content: space-between; gap: .6rem; align-items: flex-start; }
+.idea h3 { margin: .25rem 0; }
+.src { display: inline-block; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; }
+.src-ai { background: var(--ai-soft); color: var(--ai); } .src-builtin { background: var(--primary-soft); color: var(--primary); } .src-demo { background: var(--demo-soft); color: var(--demo); }
+
+/* assistant */
+.chatlog { display: flex; flex-direction: column; gap: .55rem; min-height: 260px; max-height: 55vh; overflow-y: auto; padding: .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.msg { max-width: 88%; padding: .6rem .8rem; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.user { align-self: flex-end; background: var(--primary); color: var(--primary-ink); border-end-end-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--primary-soft); border-end-start-radius: 4px; }
+.msg.bot.offline { background: var(--demo-soft); }
+.msg-label { display: block; font-size: .72rem; font-weight: 700; margin-bottom: .2rem; opacity: .85; }
+.chatlog .error-card { align-self: stretch; }
+.composer { display: flex; gap: .5rem; align-items: flex-end; }
+.composer textarea { flex: 1; }
+
+/* forms */
+.form { display: grid; gap: .4rem; }
+.form label, .label { font-weight: 600; font-size: .9rem; }
+input[type="text"], textarea, select { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+.check { display: flex; gap: .4rem; align-items: center; font-weight: 500; }
+.checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .3rem; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; }
+.avatars { display: flex; flex-wrap: wrap; gap: .4rem; }
+.av { font-size: 1.5rem; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); cursor: pointer; }
+.av.sel { border-color: var(--primary); background: var(--primary-soft); }
+.profile-head { display: flex; gap: .9rem; align-items: center; } .big-av { font-size: 2.8rem; }
+.profile-head h2 { margin: 0; }
+.code { display: block; direction: ltr; text-align: start; font-family: ui-monospace, monospace; background: var(--bg); padding: .5rem; border-radius: 8px; margin: .4rem 0; word-break: break-all; }
+
+/* challenges & badges */
+.challenge header { display: flex; gap: .7rem; align-items: flex-start; } .challenge header > div { flex: 1; }
+.challenge h3 { margin: 0; } .challenge .ci { font-size: 1.8rem; }
+.challenge.done { border-top-color: var(--primary); }
+.pts { font-weight: 700; color: var(--primary); white-space: nowrap; font-size: .85rem; }
+.progress { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: .6rem; }
+.progress span { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+.badge-done { color: var(--primary); font-weight: 700; }
+.badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.badge { text-align: center; padding: .9rem .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); opacity: .6; }
+.badge.earned { opacity: 1; border-color: var(--primary); }
+.badge .bi { font-size: 2rem; } .badge h3 { margin: .3rem 0; }
+
+/* map */
+.mapbox { height: 340px; border-radius: var(--radius); border: 1px solid var(--line); }
+.map { position: relative; overflow: hidden; background: #cfe6ee; touch-action: none; user-select: none; cursor: grab; }
+.map-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; }
+.map-markers { position: absolute; inset: 0; pointer-events: none; }
+.map-marker { position: absolute; transform: translate(-50%, -100%); pointer-events: auto; background: none; border: 0; font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.map-marker.me { transform: translate(-50%, -50%); font-size: 1.1rem; }
+.map-ctrls { position: absolute; top: 8px; left: 8px; display: grid; gap: 4px; }
+.map-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #999; background: #fff; color: #222; font-size: 1.3rem; cursor: pointer; }
+.map-attr { position: absolute; bottom: 0; right: 0; background: rgba(255,255,255,.85); font-size: .7rem; padding: 1px 5px; color: #333; }
+.places { display: grid; gap: .5rem; } .place h3 { margin-top: 0; }
+
+/* modal & toasts */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.modal { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 1.1rem; width: min(480px, 100%); max-height: 90vh; overflow-y: auto; }
+.modal h2 { margin-top: 0; }
+.modal-actions { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.toasts { position: fixed; bottom: calc(70px + env(safe-area-inset-bottom)); inset-inline: 0; display: grid; justify-items: center; gap: .4rem; z-index: 60; pointer-events: none; }
+.toast { background: #23352d; color: #fff; padding: .6rem 1rem; border-radius: 999px; box-shadow: var(--shadow); max-width: 92vw; transition: opacity .4s; }
+.toast-success { background: var(--primary); color: var(--primary-ink); } .toast-error { background: var(--danger); }
+.toast.out { opacity: 0; }
+
+@media (min-width: 640px) {
+  .tiles { grid-template-columns: repeat(6, 1fr); }
+  .cat-grid { grid-template-columns: repeat(4, 1fr); }
+  .samples { grid-template-columns: repeat(6, 1fr); }
+  .badges { grid-template-columns: repeat(3, 1fr); }
+  .ideas { grid-template-columns: repeat(2, 1fr); }
+  .mapbox { height: 420px; }
+}
+@media (max-width: 360px) { .stats { grid-template-columns: repeat(2, 1fr); } .bottomnav .nl { font-size: .62rem; } }
+
+</style>
+</head>
+<body>
+<script>window.ECO_AI_KEY = ""; window.ECO_AI_PROXY = "https://ecomindrelay.ecomindai.workers.dev";</script>
+<div id="app"><noscript>Eco Mind AI needs JavaScript. / يحتاج التطبيق إلى تفعيل JavaScript.</noscript></div>
+<script>
+'use strict';
+window.ECO_CONFIG = { apiBase: '', version: '1.0.0' };
+const __m = {};
+__m["js/i18n.js"] = (() => {
+
+const S = {
+  appName: { ar: 'إيكو مايند AI', en: 'Eco Mind AI' },
+  tagline: { ar: 'عقل أخضر لمدرسة أنظف وبحر أجمل', en: 'A green mind for a cleaner school and a healthier sea' },
+  navHome: { ar: 'الرئيسية', en: 'Home' }, navScan: { ar: 'الماسح', en: 'Scanner' }, navGuide: { ar: 'الدليل', en: 'Guide' },
+  navIdeas: { ar: 'الأفكار', en: 'Ideas' }, navAssistant: { ar: 'المساعد', en: 'Assistant' }, navMore: { ar: 'المزيد', en: 'More' },
+  navMap: { ar: 'نقاط التجميع', en: 'Collection Points' }, navChallenges: { ar: 'التحديات', en: 'Challenges' },
+  navAchievements: { ar: 'الإنجازات', en: 'Achievements' }, navSaved: { ar: 'الأفكار المحفوظة', en: 'Saved Ideas' },
+  navProfile: { ar: 'الملف الشخصي', en: 'Profile' }, navSettings: { ar: 'الإعدادات', en: 'Settings' },
+  langToggle: { ar: 'English', en: 'العربية' },
+  online: { ar: 'متصل', en: 'Online' }, offline: { ar: 'غير متصل – الميزات المحلية تعمل', en: 'Offline — local features still work' },
+  back: { ar: 'رجوع', en: 'Back' }, close: { ar: 'إغلاق', en: 'Close' }, cancel: { ar: 'إلغاء', en: 'Cancel' }, confirm: { ar: 'تأكيد', en: 'Confirm' },
+  loading: { ar: 'جارٍ التحميل…', en: 'Loading…' }, save: { ar: 'حفظ', en: 'Save' }, saved: { ar: 'محفوظ', en: 'Saved' },
+  remove: { ar: 'إزالة', en: 'Remove' }, open: { ar: 'فتح', en: 'Open' }, tryAgain: { ar: 'حاول مرة أخرى', en: 'Try again' },
+  homeHello: { ar: 'أهلًا {name} 👋', en: 'Hello {name} 👋' }, homeHelloAnon: { ar: 'أهلًا بك 👋', en: 'Welcome 👋' },
+  homeScanCta: { ar: 'افحص مخلفاتك', en: 'Scan your waste' },
+  homeScanDesc: { ar: 'صوّر أي مخلف لتعرف نوعه وكيف تعيد تدويره.', en: 'Take a photo of any waste item to learn what it is and how to recycle it.' },
+  homeStats: { ar: 'تقدّمك', en: 'Your progress' }, statPoints: { ar: 'نقاط', en: 'Points' }, statScans: { ar: 'فحوصات', en: 'Scans' },
+  statChallenges: { ar: 'تحديات مكتملة', en: 'Challenges done' }, statBadges: { ar: 'إنجازات', en: 'Badges' },
+  homeQuick: { ar: 'استكشف', en: 'Explore' }, recentActivity: { ar: 'آخر النشاطات', en: 'Recent activity' }, noActivity: { ar: 'لا يوجد نشاط بعد.', en: 'No activity yet.' },
+  scanTitle: { ar: 'الماسح الذكي', en: 'AI Scanner' },
+  modeAI: { ar: 'ذكاء اصطناعي حقيقي', en: 'Real AI' }, modeDemo: { ar: 'وضع العرض التجريبي', en: 'Demo Mode' },
+  upload: { ar: 'رفع صورة', en: 'Upload photo' }, camera: { ar: 'الكاميرا', en: 'Camera' }, capture: { ar: 'التقاط', en: 'Capture' },
+  analyze: { ar: 'تحليل الصورة', en: 'Analyse photo' }, analyzing: { ar: 'جارٍ التحليل بالذكاء الاصطناعي…', en: 'Analysing with AI…' },
+  changePhoto: { ar: 'تغيير الصورة', en: 'Change photo' }, cameraUnsupported: { ar: 'الكاميرا غير مدعومة هنا؛ استخدم رفع صورة.', en: 'Camera is not supported here — use Upload photo.' },
+  cameraDenied: { ar: 'لم يُسمح باستخدام الكاميرا.', en: 'Camera permission was not granted.' },
+  aiStatusReady: { ar: 'الذكاء الاصطناعي جاهز', en: 'AI is ready' },
+  aiStatusChecking: { ar: 'جارٍ التحقق من خدمة الذكاء الاصطناعي…', en: 'Checking the AI service…' },
+  demoPick: { ar: 'اختر صورة تجريبية', en: 'Pick a sample image' },
+  demoOnlySamples: { ar: 'وضع العرض التجريبي يعمل بالصور التجريبية فقط. لتحليل صورتك استخدم وضع الذكاء الاصطناعي الحقيقي.', en: 'Demo Mode only works with the sample images. To analyse your own photo, use Real AI mode.' },
+  demoBanner: { ar: 'بيانات تجريبية – DEMONSTRATION DATA – ليست تحليلًا بالذكاء الاصطناعي', en: 'DEMONSTRATION DATA — not an AI analysis' },
+  aiBadge: { ar: 'نتيجة ذكاء اصطناعي حقيقية', en: 'Real AI result' }, by: { ar: 'بواسطة', en: 'by' },
+  resItem: { ar: 'العنصر', en: 'Item' }, resMaterial: { ar: 'المادة', en: 'Material' }, resCategory: { ar: 'الفئة', en: 'Category' },
+  resRecyclable: { ar: 'قابل لإعادة التدوير؟', en: 'Recyclable?' }, resConfidence: { ar: 'درجة الثقة', en: 'Confidence' },
+  confNA: { ar: 'غير متوفرة – هذا النموذج لا يعطي درجة ثقة موثوقة', en: 'Not available — this model does not provide a reliable confidence score' },
+  recYes: { ar: 'نعم', en: 'Yes' }, recPartly: { ar: 'جزئيًا', en: 'Partly' }, recSpecial: { ar: 'يحتاج نقطة تجميع خاصة', en: 'Needs a special collection point' }, recNo: { ar: 'لا', en: 'No' },
+  resSteps: { ar: 'خطوات إعادة التدوير', en: 'Recycling steps' }, resDisposal: { ar: 'طريقة التخلص', en: 'How to dispose of it' },
+  resIdeas: { ar: 'أفكار لإعادة الاستخدام', en: 'Reuse ideas' }, resSafety: { ar: 'تنبيه أمان', en: 'Safety note' },
+  resNotWaste: { ar: 'لم يتمكن الذكاء الاصطناعي من التعرف على مخلف واضح.', en: 'The AI could not identify a clear waste item.' },
+  openGuide: { ar: 'افتح دليل هذه الفئة', en: 'Open the guide for this category' }, moreIdeasFor: { ar: 'أفكار أكثر لهذه الفئة', en: 'More ideas for this category' },
+  catOther: { ar: 'أخرى', en: 'Other' },
+  errTitle: { ar: 'تعذر الحصول على نتيجة الذكاء الاصطناعي', en: 'Could not get an AI result' },
+  err_NOT_CONFIGURED: { ar: "لم تضف مفتاح الذكاء الاصطناعي المجاني بعد. أضفه من الإعدادات، أو استخدم وضع العرض التجريبي.", en: "No free AI key has been added yet. Add one in Settings, or use Demo Mode." },
+  err_INVALID_KEY: { ar: "مفتاح الذكاء الاصطناعي غير صالح. تحقق منه في الإعدادات.", en: "The AI key is invalid. Check it in Settings." },
+  err_ACCESS_DENIED: { ar: "خدمة الذكاء الاصطناعي رفضت الوصول بهذا المفتاح أو من هذه المنطقة.", en: "The AI service denied access for this key or region." },
+  err_MODEL_UNAVAILABLE: { ar: 'نموذج الذكاء الاصطناعي المحدد غير متاح حاليًا.', en: 'The selected AI model is currently not available.' },
+  err_RATE_LIMITED: { ar: 'تم الوصول إلى حد الاستخدام المؤقت لخدمة الذكاء الاصطناعي.', en: 'The AI service short-term usage limit was reached.' },
+  err_QUOTA_DAILY: { ar: 'انتهت الحصة اليومية المجانية لخدمة الذكاء الاصطناعي.', en: 'The free daily AI quota has been used up.' },
+  err_QUOTA_MONTHLY: { ar: 'انتهت الحصة الشهرية المجانية لخدمة الذكاء الاصطناعي.', en: 'The free monthly AI quota has been used up.' },
+  err_PROVIDER_UNAVAILABLE: { ar: 'خدمة الذكاء الاصطناعي غير متاحة مؤقتًا.', en: 'The AI service is temporarily unavailable.' },
+  err_TIMEOUT: { ar: 'استغرقت خدمة الذكاء الاصطناعي وقتًا طويلًا.', en: 'The AI service took too long.' },
+  err_NETWORK: { ar: "تعذر الوصول إلى خدمة الذكاء الاصطناعي. تأكد من اتصال الإنترنت.", en: "Could not reach the AI service. Check your internet connection." },
+  err_BAD_AI_OUTPUT: { ar: 'لم نتمكن من قراءة رد الذكاء الاصطناعي. حاول مرة أخرى.', en: 'The AI reply could not be read. Please try again.' },
+  err_PROVIDER_REJECTED: { ar: 'لم تتمكن خدمة الذكاء الاصطناعي من معالجة هذا الطلب.', en: 'The AI service could not process this request.' },
+  err_TOO_LARGE: { ar: 'الصورة كبيرة جدًا.', en: 'The image is too large.' },
+  err_UNSUPPORTED_TYPE: { ar: 'نوع الملف غير مسموح. استخدم JPEG أو PNG أو WEBP.', en: 'File type not allowed. Use JPEG, PNG or WEBP.' },
+  err_BAD_IMAGE: { ar: 'الصورة تالفة أو غير صالحة.', en: 'The image is damaged or invalid.' },
+  err_LOCAL_RATE_LIMIT: { ar: 'طلبات كثيرة من هذا الجهاز. انتظر قليلًا.', en: 'Too many requests from this device. Please wait a little.' },
+  err_SERVER_ERROR: { ar: 'حدث خطأ غير متوقع في الخادم.', en: 'Unexpected server error.' },
+  err_generic: { ar: 'حدث خطأ.', en: 'Something went wrong.' },
+  retryIn: { ar: 'يمكنك المحاولة بعد {time} (حسب ما أبلغت به الخدمة).', en: 'You can try again in {time} (as reported by the service).' },
+  retryUnknown: { ar: 'الخدمة لم تحدد موعد إعادة التعيين، لذلك أوقفنا الطلبات مؤقتًا.', en: 'The service did not say when the limit resets, so requests are paused for now.' },
+  useDemoInstead: { ar: 'استخدم وضع العرض التجريبي', en: 'Use Demo Mode instead' },
+  useOfflineHelper: { ar: 'استخدم المساعد غير المتصل', en: 'Use the offline helper' },
+  guideTitle: { ar: 'دليل إعادة التدوير', en: 'Recycling Guide' }, guideExamples: { ar: 'أمثلة', en: 'Examples' },
+  guidePrepare: { ar: 'كيف تجهزه', en: 'How to prepare it' }, guideDisposal: { ar: 'أين يذهب', en: 'Where it goes' },
+  guideAvoid: { ar: 'تجنب', en: 'Avoid' }, guideTip: { ar: 'نصيحة', en: 'Tip' }, guideIdeas: { ar: 'أفكار إعادة استخدام', en: 'Reuse ideas' },
+  builtinNote: { ar: 'محتوى تعليمي مدمج (ليس ذكاءً اصطناعيًا).', en: 'Built-in educational content (not AI).' },
+  ideasTitle: { ar: 'أفكار إبداعية لإعادة الاستخدام', en: 'Creative Reuse Ideas' }, allCats: { ar: 'كل الفئات', en: 'All categories' },
+  showMore: { ar: 'أرني المزيد من الأفكار', en: 'Show Me More Ideas' }, generatingIdeas: { ar: 'جارٍ توليد أفكار جديدة بالذكاء الاصطناعي…', en: 'Generating new ideas with AI…' },
+  srcBuiltin: { ar: 'فكرة مدمجة', en: 'Built-in idea' }, srcAI: { ar: 'فكرة من الذكاء الاصطناعي', en: 'AI-generated idea' },
+  materials: { ar: 'المواد', en: 'Materials' }, steps: { ar: 'الخطوات', en: 'Steps' }, tip: { ar: 'نصيحة', en: 'Tip' },
+  minutes: { ar: '{n} دقيقة', en: '{n} min' }, diff_easy: { ar: 'سهل', en: 'Easy' }, diff_medium: { ar: 'متوسط', en: 'Medium' },
+  ideasExhausted: { ar: 'عرضنا كل الأفكار المدمجة لهذه الفئة في هذه الجلسة.', en: 'You have seen all built-in ideas for this category in this session.' },
+  ideasAiUnavailable: { ar: 'لا يمكن توليد أفكار جديدة بالذكاء الاصطناعي الآن:', en: 'New AI ideas cannot be generated right now:' },
+  ideasNoNew: { ar: 'لم يقدم الذكاء الاصطناعي أفكارًا جديدة غير مكررة. حاول مرة أخرى.', en: 'The AI did not return any new, non-duplicate ideas. Try again.' },
+  hazardNoIdeas: { ar: 'لا نقدم أفكار إعادة استخدام للمخلفات الخطرة حفاظًا على سلامتك.', en: 'For your safety, there are no reuse ideas for hazardous waste.' },
+  saveIdea: { ar: 'حفظ الفكرة', en: 'Save idea' }, ideaSaved: { ar: 'تم حفظ الفكرة', en: 'Idea saved' }, ideaRemoved: { ar: 'تمت إزالة الفكرة', en: 'Idea removed' },
+  resetSeen: { ar: 'إعادة عرض الأفكار من البداية', en: 'Start ideas over' },
+  savedEmpty: { ar: 'لم تحفظ أي أفكار بعد. اضغط ⭐ على أي فكرة لحفظها.', en: 'No saved ideas yet. Tap ⭐ on any idea to save it.' },
+  savedAt: { ar: 'حُفظت في {date}', en: 'Saved on {date}' },
+  assistantTitle: { ar: 'المساعد البيئي', en: 'Eco Assistant' }, assistantMode: { ar: 'الوضع', en: 'Mode' },
+  modeAIChat: { ar: 'ذكاء اصطناعي', en: 'AI' }, modeOffline: { ar: 'مساعد غير متصل (إجابات مُعدة مسبقًا)', en: 'Offline helper (predefined answers)' },
+  modeOfflineShort: { ar: 'مساعد غير متصل', en: 'Offline helper' },
+  modeAINote: { ar: 'الردود من خدمة ذكاء اصطناعي حقيقية وتتذكر سياق المحادثة.', en: 'Replies come from a real AI service and remember the conversation context.' },
+  chatPlaceholder: { ar: 'اسأل عن إعادة التدوير أو توفير الماء والكهرباء…', en: 'Ask about recycling, saving water or electricity…' },
+  send: { ar: 'إرسال', en: 'Send' }, thinking: { ar: 'يفكر…', en: 'Thinking…' }, clearChat: { ar: 'محادثة جديدة', en: 'New chat' },
+  chatWelcome: { ar: 'مرحبًا! أنا المساعد البيئي. اسألني عن إعادة التدوير، أو كيف نوفر الماء والكهرباء في المدرسة، أو كيف نحمي البحر الأحمر.', en: 'Hi! I am the Eco Assistant. Ask me about recycling, saving water and electricity at school, or protecting the Red Sea.' },
+  labelAI: { ar: 'رد الذكاء الاصطناعي', en: 'AI reply' }, labelOffline: { ar: 'مساعد غير متصل – إجابة مُعدة مسبقًا وليست ذكاءً اصطناعيًا', en: 'Offline helper — predefined answer, not AI' },
+  suggestions: { ar: 'اقتراحات', en: 'Suggestions' },
+  sug1: { ar: 'كيف أعيد تدوير زجاجة بلاستيك؟', en: 'How do I recycle a plastic bottle?' },
+  sug2: { ar: 'كيف نوفر الكهرباء في الفصل؟', en: 'How can we save electricity in class?' },
+  sug3: { ar: 'ماذا أفعل بالبطاريات القديمة؟', en: 'What do I do with old batteries?' },
+  mapTitle: { ar: 'نقاط التجميع وإعادة التدوير', en: 'Collection & Recycling Points' },
+  mapHint: { ar: 'اضغط على الخريطة لإضافة نقطة تجميع (مثل ركن إعادة التدوير في مدرستك).', en: 'Tap the map to add a collection point (e.g. your school recycling corner).' },
+  mapOffline: { ar: 'الخريطة تحتاج إنترنت لتحميل الصور. النقاط المحفوظة تظهر في القائمة.', en: 'The map needs internet to load tiles. Saved points are listed below.' },
+  myLocation: { ar: 'موقعي', en: 'My location' }, nearMe: { ar: 'ابحث عن نقاط إعادة تدوير قريبة', en: 'Search recycling places near me' },
+  directions: { ar: 'الاتجاهات', en: 'Directions' }, website: { ar: 'الموقع', en: 'Website' },
+  knownPlaces: { ar: 'جهات معروفة (موقعها الدقيق غير مثبت على الخريطة)', en: 'Known organisations (exact location not pinned)' },
+  myPlaces: { ar: 'نقاطي على الخريطة', en: 'My pinned points' }, noPlaces: { ar: 'لم تضف نقاطًا بعد.', en: 'No points added yet.' },
+  addPlace: { ar: 'إضافة نقطة تجميع', en: 'Add collection point' }, placeName: { ar: 'اسم النقطة', en: 'Point name' },
+  placeNotes: { ar: 'ملاحظات (مواعيد، ماذا تقبل…)', en: 'Notes (hours, what it accepts…)' }, accepts: { ar: 'تقبل', en: 'Accepts' },
+  verifyNote: { ar: 'تحقق من المعلومات قبل الزيارة.', en: 'Please verify details before visiting.' },
+  geoDenied: { ar: 'تعذر تحديد موقعك.', en: 'Could not get your location.' }, zoomIn: { ar: 'تكبير', en: 'Zoom in' }, zoomOut: { ar: 'تصغير', en: 'Zoom out' },
+  challengesTitle: { ar: 'التحديات البيئية', en: 'Environmental Challenges' }, join: { ar: 'انضم', en: 'Join' }, joined: { ar: 'منضم', en: 'Joined' },
+  logStep: { ar: 'سجّل إنجازًا', en: 'Log progress' }, completed: { ar: 'مكتمل ✔', en: 'Completed ✔' }, points: { ar: '{n} نقطة', en: '{n} pts' },
+  autoTracked: { ar: 'يُحتسب تلقائيًا من نشاطك', en: 'Tracked automatically from your activity' },
+  challengeDone: { ar: 'أحسنت! أكملت تحدي "{title}"', en: 'Well done! You completed "{title}"' },
+  newBadge: { ar: 'إنجاز جديد: {title}', en: 'New achievement: {title}' },
+  achTitle: { ar: 'الإنجازات', en: 'Achievements' }, locked: { ar: 'مقفل', en: 'Locked' }, earnedOn: { ar: 'حُصل عليه في {date}', en: 'Earned on {date}' },
+  profileTitle: { ar: 'الملف الشخصي', en: 'Profile' }, name: { ar: 'الاسم', en: 'Name' }, school: { ar: 'المدرسة', en: 'School' },
+  group: { ar: 'الفريق / الفصل', en: 'Team / class' }, avatar: { ar: 'الصورة الرمزية', en: 'Avatar' }, profileSaved: { ar: 'تم حفظ الملف الشخصي', en: 'Profile saved' },
+  syncCode: { ar: 'رمز المزامنة', en: 'Sync code' }, syncCodeHelp: { ar: 'استخدم هذا الرمز لاستعادة تقدمك على جهاز آخر. لا تشاركه مع غيرك.', en: 'Use this code to restore your progress on another device. Do not share it.' },
+  restoreFrom: { ar: 'استعادة من رمز', en: 'Restore from code' }, restore: { ar: 'استعادة', en: 'Restore' },
+  restoreOk: { ar: 'تمت الاستعادة', en: 'Restored' }, restoreFail: { ar: 'لم يتم العثور على بيانات لهذا الرمز', en: 'No data found for this code' },
+  copy: { ar: 'نسخ', en: 'Copy' }, copied: { ar: 'تم النسخ', en: 'Copied' },
+  syncStatus: { ar: 'حالة المزامنة مع الخادم', en: 'Server sync status' }, syncOk: { ar: 'تمت المزامنة {time}', en: 'Synced {time}' },
+  syncPending: { ar: 'تغييرات بانتظار المزامنة', en: 'Changes waiting to sync' }, syncOff: { ar: 'المزامنة متوقفة', en: 'Sync is off' },
+  syncFail: { ar: 'تعذرت المزامنة – البيانات محفوظة على هذا الجهاز', en: 'Sync failed — data is kept on this device' },
+  aiTest: { ar: "اختبار الاتصال", en: "Test connection" },
+  aiKeyTitle: { ar: "مفتاح الذكاء الاصطناعي (مجاني)", en: "AI key (free)" },
+  aiKeyHelpBuiltin: { ar: "الذكاء الاصطناعي جاهز للاستخدام بدون أي إعداد. إن كانت لديك مفتاح خاص (مجاني) يمكنك استخدامه بدلًا منه من هنا — اختياري.", en: "The AI is ready to use with no setup. If you have your own (free) key you can use it instead — optional." },
+  aiKeyHelp: { ar: "الماسح الذكي والمساعد وأفكار الذكاء الاصطناعي تحتاج مفتاحًا مجانيًا من Groq أو Google. يُنصح باختيار Google Gemini (★) لأنه الأنسب للعمل من ملف واحد، وقد يمنع المتصفح الاتصال بـ Groq. أنشئ المفتاح من الروابط أدناه ثم الصقه هنا. وضع العرض التجريبي والدليل والتحديات تعمل بدون مفتاح.", en: "The AI scanner, the assistant and AI ideas need a free key from Groq or Google. Google Gemini (★) is recommended because it works best from a single file; Groq may be blocked by the browser. Create a key with the links below and paste it here. Demo Mode, the guide and challenges work without a key." },
+  aiKeyProvider: { ar: "الخدمة", en: "Provider" },
+  aiKeyLabel: { ar: "المفتاح (API key)", en: "API key" },
+  aiKeyPrivacy: { ar: "يُحفظ المفتاح على هذا الجهاز فقط ولا يُرسل إلا إلى خدمة الذكاء الاصطناعي التي اخترتها. لا تشاركه مع أحد.", en: "The key is stored only on this device and is sent only to the AI service you chose. Do not share it." },
+  aiKeySave: { ar: "حفظ المفتاح", en: "Save key" },
+  aiKeyRemove: { ar: "حذف المفتاح", en: "Remove key" },
+  aiKeyEmpty: { ar: "الصق المفتاح أولًا", en: "Paste a key first" },
+  aiKeySaved: { ar: "تم حفظ المفتاح على هذا الجهاز. سيُتحقق منه عند أول استخدام.", en: "Key saved on this device. It is checked the first time you use the AI." },
+  aiKeyRemoved: { ar: "تم حذف المفتاح", en: "Key removed" },
+  backupTitle: { ar: "نسخة احتياطية من تقدمي", en: "Backup of my progress" },
+  backupHelp: { ar: "بياناتك محفوظة على هذا الجهاز. نزّل ملف نسخة احتياطية لنقل تقدمك إلى جهاز آخر أو لحفظه، ثم ارفعه هناك.", en: "Your data is stored on this device. Download a backup file to move or keep your progress, then upload it on another device." },
+  backupExport: { ar: "تنزيل نسخة احتياطية", en: "Download backup" },
+  backupImport: { ar: "استعادة من ملف", en: "Restore from file" },
+  backupOk: { ar: "تمت الاستعادة", en: "Restored" },
+  backupFail: { ar: "الملف غير صالح", en: "That file is not valid" },
+  settingsTitle: { ar: 'الإعدادات', en: 'Settings' }, language: { ar: 'اللغة', en: 'Language' }, theme: { ar: 'المظهر', en: 'Theme' },
+  themeAuto: { ar: 'تلقائي', en: 'Auto' }, themeLight: { ar: 'فاتح', en: 'Light' }, themeDark: { ar: 'داكن', en: 'Dark' },
+  defaultScanner: { ar: 'وضع الماسح الافتراضي', en: 'Default scanner mode' }, textSize: { ar: 'حجم الخط', en: 'Text size' },
+  textNormal: { ar: 'عادي', en: 'Normal' }, textLarge: { ar: 'كبير', en: 'Large' }, syncSetting: { ar: 'مزامنة التقدم مع الخادم', en: 'Sync progress with the server' },
+  dataMgmt: { ar: 'إدارة البيانات', en: 'Data management' }, clearSaved: { ar: 'مسح الأفكار المحفوظة', en: 'Clear saved ideas' },
+  resetProgress: { ar: 'إعادة تعيين التقدم', en: 'Reset progress' }, restoreDefaults: { ar: 'استعادة الإعدادات الافتراضية', en: 'Restore default settings' },
+  deleteAll: { ar: 'حذف كل بياناتي', en: 'Delete all my data' },
+  confirmClearSaved: { ar: 'هل تريد حذف كل الأفكار المحفوظة؟', en: 'Delete all saved ideas?' },
+  confirmReset: { ar: 'سيتم حذف التحديات والإنجازات والعدادات والنشاط. هل أنت متأكد؟', en: 'Challenges, achievements, counters and activity will be deleted. Are you sure?' },
+  confirmDefaults: { ar: 'استعادة الإعدادات الافتراضية؟', en: 'Restore default settings?' },
+  confirmDeleteAll: { ar: 'سيتم حذف كل بياناتك من هذا الجهاز ومن الخادم. لا يمكن التراجع.', en: 'All your data will be deleted from this device and the server. This cannot be undone.' },
+  done: { ar: 'تم', en: 'Done' }, about: { ar: 'حول التطبيق', en: 'About' }, aiServiceStatus: { ar: 'حالة خدمة الذكاء الاصطناعي', en: 'AI service status' },
+  aboutText: { ar: 'إيكو مايند AI تطبيق تعليمي مجاني. الماسح الحقيقي يستخدم خدمة ذكاء اصطناعي مجانية، ووضع العرض التجريبي يعمل دون إنترنت.', en: 'Eco Mind AI is a free educational app. The real scanner uses a free AI service; Demo Mode works without internet.' },
+  cat_plastic: { ar: 'بلاستيك', en: 'Plastic' },
+};
+
+let current = 'ar';
+
+function setLang(lang) {
+  current = lang === 'en' ? 'en' : 'ar';
+  document.documentElement.lang = current;
+  document.documentElement.dir = current === 'ar' ? 'rtl' : 'ltr';
+}
+
+const getLang = () => current;
+
+function t(key, vars = {}) {
+  const entry = S[key];
+  let str = entry ? entry[current] ?? entry.en : key;
+  for (const [k, v] of Object.entries(vars)) str = str.replaceAll(`{${k}}`, String(v));
+  return str;
+}
+
+const L = (obj) => (obj && typeof obj === 'object' ? obj[current] ?? obj.en ?? '' : obj ?? '');
+
+function fmtDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString(current === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch { return iso; }
+}
+
+function fmtDuration(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const parts = [];
+  if (current === 'ar') {
+    if (h) parts.push(`${h} ساعة`); if (m) parts.push(`${m} دقيقة`); if (s && !h) parts.push(`${s} ثانية`);
+    return parts.join(' و ') || '0 ثانية';
+  }
+  if (h) parts.push(`${h} h`); if (m) parts.push(`${m} min`); if (s && !h) parts.push(`${s} s`);
+  return parts.join(' ') || '0 s';
+}
+
+return { setLang, getLang, t, L, fmtDate, fmtDuration };
+})();
+
+__m["js/ui.js"] = (() => {
+const { t } = __m["js/i18n.js"];
+
+
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else if (k in el && typeof v !== 'string') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+function toast(msg, kind = 'info') {
+  const box = document.getElementById('toasts');
+  const el = h('div', { class: `toast toast-${kind}`, role: 'status' }, msg);
+  box.append(el);
+  setTimeout(() => el.classList.add('out'), 3200);
+  setTimeout(() => el.remove(), 3700);
+}
+
+function modal(title, content, actions = []) {
+  const prev = document.activeElement;
+  const overlay = h('div', { class: 'modal-overlay', role: 'presentation' });
+  const titleId = 'm' + Math.random().toString(36).slice(2);
+  const dlg = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId },
+    h('h2', { id: titleId }, title), content,
+    h('div', { class: 'modal-actions' }, actions));
+  overlay.append(dlg);
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); prev?.focus?.(); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.body.append(overlay);
+  (dlg.querySelector('input,textarea,select,button') || dlg).focus();
+  return { close, el: dlg };
+}
+
+function confirmDialog(message, { danger = false } = {}) {
+  return new Promise((resolve) => {
+    let m;
+    const done = (v) => { m.close(); resolve(v); };
+    m = modal(t('confirm'), h('p', {}, message), [
+      h('button', { class: 'btn', onclick: () => done(false) }, t('cancel')),
+      h('button', { class: `btn ${danger ? 'btn-danger' : 'btn-primary'}`, 'data-testid': 'confirm-yes', onclick: () => done(true) }, t('confirm')),
+    ]);
+  });
+}
+
+function list(items, cls = '') {
+  return h(cls === 'ol' ? 'ol' : 'ul', { class: cls === 'ol' ? 'steps' : 'bullets' }, items.map((x) => h('li', {}, x)));
+}
+
+function spinner(label) {
+  return h('div', { class: 'loading', role: 'status', 'aria-live': 'polite' }, h('span', { class: 'spin', 'aria-hidden': 'true' }), label);
+}
+
+return { h, toast, modal, confirmDialog, list, spinner };
+})();
+
+__m["js/ai/errors.js"] = (() => {
+
+
+class AIError extends Error {
+  constructor(code, message, { status = 502, retryAfterSeconds = null, provider = null, detail = null } = {}) {
+    super(message);
+    this.code = code;
+    this.status = status;
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.provider = provider;
+    this.detail = detail;
+  }
+  toJSON() {
+    return {
+      code: this.code,
+      message: this.message,
+      provider: this.provider,
+      retryAfterSeconds: this.retryAfterSeconds,
+      retryKnown: this.retryAfterSeconds != null,
+      detail: this.detail ? String(this.detail).slice(0, 200) : null,
+    };
+  }
+}
+
+
+function parseDurationToSeconds(v) {
+  if (v == null) return null;
+  const s = String(v).trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return Math.ceil(Number(s));
+  const re = /(\d+(?:\.\d+)?)(ms|h|m|s)/g;
+  let total = 0, matched = false, m;
+  while ((m = re.exec(s))) {
+    matched = true;
+    const n = Number(m[1]);
+    total += m[2] === 'h' ? n * 3600 : m[2] === 'm' ? n * 60 : m[2] === 's' ? n : n / 1000;
+  }
+  return matched ? Math.ceil(total) : null;
+}
+
+function parseRetryAfterHeader(v) {
+  if (v == null || v === '') return null;
+  const n = Number(v);
+  if (Number.isFinite(n) && n >= 0) return Math.ceil(n);
+  const t = Date.parse(v);
+  if (Number.isFinite(t)) return Math.max(0, Math.ceil((t - Date.now()) / 1000));
+  return null;
+}
+
+const DAILY_RE = /(per\s*day|daily|RPD|TPD|PerDay)/i;
+const MONTHLY_RE = /(per\s*month|monthly|PerMonth)/i;
+
+function classifyGroq(status, headers, bodyText) {
+  let msg = '';
+  try { msg = JSON.parse(bodyText)?.error?.message || ''; } catch { msg = (bodyText || '').slice(0, 300); }
+  const p = 'groq';
+  if (status === 401) return new AIError('INVALID_KEY', 'The AI service rejected the API key.', { status: 503, provider: p, detail: msg });
+  if (status === 403) return new AIError('ACCESS_DENIED', 'The AI service denied access for this key or region.', { status: 503, provider: p, detail: msg });
+  if (status === 404 || /model.*(not found|does not exist|decommissioned|deprecated)/i.test(msg))
+    return new AIError('MODEL_UNAVAILABLE', 'The configured AI model is not available.', { status: 503, provider: p, detail: msg });
+  if (status === 413) return new AIError('TOO_LARGE', 'The image is too large for the AI service.', { status: 413, provider: p, detail: msg });
+  if (status === 429) {
+    const retry = parseRetryAfterHeader(headers.get('retry-after'));
+    const code = MONTHLY_RE.test(msg) ? 'QUOTA_MONTHLY' : DAILY_RE.test(msg) ? 'QUOTA_DAILY' : 'RATE_LIMITED';
+    return new AIError(code, 'The AI service usage limit was reached.', { status: 429, provider: p, retryAfterSeconds: retry, detail: msg });
+  }
+  if (status === 400 || status === 422) return new AIError('PROVIDER_REJECTED', 'The AI service could not process this request.', { status: 502, provider: p, detail: msg });
+  if (status === 498 || status >= 500) return new AIError('PROVIDER_UNAVAILABLE', 'The AI service is temporarily unavailable.', { status: 503, provider: p, detail: msg });
+  return new AIError('PROVIDER_UNAVAILABLE', `Unexpected AI service response (${status}).`, { status: 502, provider: p, detail: msg });
+}
+
+function classifyGemini(status, headers, bodyText) {
+  let err = {};
+  try { err = JSON.parse(bodyText)?.error || {}; } catch { /* ignore */ }
+  const msg = err.message || (bodyText || '').slice(0, 300);
+  const details = Array.isArray(err.details) ? err.details : [];
+  const reasons = details.map((d) => d.reason).filter(Boolean).join(',');
+  const p = 'gemini';
+  if (/API_KEY_INVALID|API key not valid|API_KEY_EXPIRED/i.test(reasons + ' ' + msg) || status === 401)
+    return new AIError('INVALID_KEY', 'The AI service rejected the API key.', { status: 503, provider: p, detail: msg });
+  if (status === 403 || err.status === 'PERMISSION_DENIED')
+    return new AIError('ACCESS_DENIED', 'The AI service denied access for this key or region.', { status: 503, provider: p, detail: msg });
+  if (err.status === 'FAILED_PRECONDITION')
+    return new AIError('ACCESS_DENIED', 'The free tier is not available for this project or region.', { status: 503, provider: p, detail: msg });
+  if (status === 404) return new AIError('MODEL_UNAVAILABLE', 'The configured AI model is not available.', { status: 503, provider: p, detail: msg });
+  if (status === 429 || err.status === 'RESOURCE_EXHAUSTED') {
+    let retry = parseRetryAfterHeader(headers.get('retry-after'));
+    const ri = details.find((d) => String(d['@type'] || '').includes('RetryInfo'));
+    if (ri?.retryDelay) retry = parseDurationToSeconds(ri.retryDelay);
+    const qf = details.find((d) => String(d['@type'] || '').includes('QuotaFailure'));
+    const quotaIds = (qf?.violations || []).map((v) => `${v.quotaId || ''} ${v.quotaMetric || ''}`).join(' ');
+    const code = MONTHLY_RE.test(quotaIds) ? 'QUOTA_MONTHLY' : DAILY_RE.test(quotaIds) ? 'QUOTA_DAILY' : 'RATE_LIMITED';
+    return new AIError(code, 'The AI service usage limit was reached.', { status: 429, provider: p, retryAfterSeconds: retry, detail: msg });
+  }
+  if (status === 413) return new AIError('TOO_LARGE', 'The image is too large for the AI service.', { status: 413, provider: p, detail: msg });
+  if (status === 400) return new AIError('PROVIDER_REJECTED', 'The AI service could not process this request.', { status: 502, provider: p, detail: msg });
+  if (status >= 500) return new AIError('PROVIDER_UNAVAILABLE', 'The AI service is temporarily unavailable.', { status: 503, provider: p, detail: msg });
+  return new AIError('PROVIDER_UNAVAILABLE', `Unexpected AI service response (${status}).`, { status: 502, provider: p, detail: msg });
+}
+
+return { AIError, parseDurationToSeconds, parseRetryAfterHeader, classifyGroq, classifyGemini };
+})();
+
+__m["js/ai/providers.js"] = (() => {
+const { AIError, classifyGroq, classifyGemini } = __m["js/ai/errors.js"];
+
+
+async function doFetch(url, init, timeoutMs, provider) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } catch (err) {
+    if (err.name === 'AbortError') throw new AIError('TIMEOUT', 'The AI service took too long to respond.', { status: 504, provider });
+    throw new AIError('NETWORK', 'Could not reach the AI service.', { status: 503, provider, detail: String(err.cause?.code || err.message) });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function stripThinking(text) {
+  return String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+}
+
+function createGroq(cfg, timeoutMs) {
+  return {
+    name: 'groq',
+    configured: () => Boolean(cfg.apiKey),
+    modelFor: (task) => (task === 'vision' ? cfg.visionModel : cfg.chatModel),
+    async generate({ task, system, messages, image, maxTokens = 1200, temperature = 0.4 }) {
+      const model = task === 'vision' ? cfg.visionModel : cfg.chatModel;
+      const msgs = [{ role: 'system', content: system }];
+      messages.forEach((m, i) => {
+        const isLast = i === messages.length - 1;
+        if (isLast && image && m.role === 'user') {
+          msgs.push({ role: 'user', content: [
+            { type: 'text', text: m.content },
+            { type: 'image_url', image_url: { url: `data:${image.mime};base64,${image.base64}` } },
+          ] });
+        } else msgs.push({ role: m.role, content: m.content });
+      });
+      const res = await doFetch(`${cfg.baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${cfg.apiKey}` },
+        body: JSON.stringify({ model, messages: msgs, max_tokens: maxTokens, temperature }),
+      }, timeoutMs, 'groq');
+      const body = await res.text();
+      if (!res.ok) throw classifyGroq(res.status, res.headers, body);
+      let json;
+      try { json = JSON.parse(body); } catch { throw new AIError('BAD_AI_OUTPUT', 'The AI service returned an unreadable response.', { provider: 'groq' }); }
+      const text = stripThinking(json?.choices?.[0]?.message?.content);
+      if (!text) throw new AIError('BAD_AI_OUTPUT', 'The AI service returned an empty answer.', { provider: 'groq' });
+      const h = res.headers;
+      return {
+        text, model: json.model || model, usage: json.usage || null,
+        rateLimit: {
+          remainingRequests: h.get('x-ratelimit-remaining-requests'),
+          limitRequests: h.get('x-ratelimit-limit-requests'),
+          resetRequests: h.get('x-ratelimit-reset-requests'),
+          remainingTokens: h.get('x-ratelimit-remaining-tokens'),
+        },
+      };
+    },
+  };
+}
+
+function createGemini(cfg, timeoutMs) {
+  return {
+    name: 'gemini',
+    configured: () => Boolean(cfg.apiKey),
+    modelFor: (task) => (task === 'vision' ? cfg.visionModel : cfg.chatModel),
+    async generate(args) {
+      const base = args.task === 'vision' ? cfg.visionModel : cfg.chatModel;
+      let lastErr;
+      for (const m of [base, ...(cfg.fallbackModels || [])]) {
+        try { return await this.generateWith(m, args); } catch (e) { lastErr = e; if (!e || !['PROVIDER_UNAVAILABLE', 'TIMEOUT', 'MODEL_UNAVAILABLE'].includes(e.code)) throw e; }
+      }
+      throw lastErr;
+    },
+    async generateWith(model, { task, system, messages, image, maxTokens = 1200, temperature = 0.4 }) {
+      const contents = messages.map((m, i) => {
+        const parts = [{ text: m.content }];
+        if (i === messages.length - 1 && image && m.role === 'user') parts.push({ inline_data: { mime_type: image.mime, data: image.base64 } });
+        return { role: m.role === 'assistant' ? 'model' : 'user', parts };
+      });
+      const res = await doFetch(`${cfg.baseUrl}/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.apiKey },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: { maxOutputTokens: maxTokens, temperature },
+        }),
+      }, timeoutMs, 'gemini');
+      const body = await res.text();
+      if (!res.ok) throw classifyGemini(res.status, res.headers, body);
+      let json;
+      try { json = JSON.parse(body); } catch { throw new AIError('BAD_AI_OUTPUT', 'The AI service returned an unreadable response.', { provider: 'gemini' }); }
+      const cand = json?.candidates?.[0];
+      if (!cand && json?.promptFeedback?.blockReason)
+        throw new AIError('PROVIDER_REJECTED', 'The AI service declined to analyse this content.', { provider: 'gemini', detail: json.promptFeedback.blockReason });
+      const text = stripThinking((cand?.content?.parts || []).map((p) => p.text || '').join(''));
+      if (!text) throw new AIError('BAD_AI_OUTPUT', 'The AI service returned an empty answer.', { provider: 'gemini' });
+      return { text, model: json.modelVersion || model, usage: json.usageMetadata || null, rateLimit: null };
+    },
+  };
+}
+
+return { stripThinking, createGroq, createGemini };
+})();
+
+__m["js/data/recycling.js"] = (() => {
+
+
+const CATEGORIES = ['plastic', 'paper', 'glass', 'metal', 'organic', 'electronic', 'textile', 'hazardous'];
+
+const GUIDE = {
+  plastic: {
+    icon: '🧴', color: '#2b8bd6',
+    name: { ar: 'البلاستيك', en: 'Plastic' },
+    examples: {
+      ar: ['زجاجات المياه والعصير', 'علب الزبادي', 'أكياس البلاستيك', 'عبوات الشامبو والمنظفات'],
+      en: ['Water and juice bottles', 'Yogurt cups', 'Plastic bags', 'Shampoo and detergent bottles'],
+    },
+    recyclable: 'yes',
+    prepare: {
+      ar: ['أفرغ العبوة تمامًا', 'اشطفها بقليل من الماء', 'اضغطها لتقليل حجمها', 'افصل الغطاء إن كان من نوع مختلف'],
+      en: ['Empty the container completely', 'Rinse it with a little water', 'Squash it to save space', 'Remove the cap if it is a different plastic'],
+    },
+    disposal: {
+      ar: ['ضعه في صندوق البلاستيك أو صندوق المواد القابلة لإعادة التدوير', 'الأكياس الرقيقة: اجمعها معًا وسلّمها لنقطة تجميع تقبلها'],
+      en: ['Put it in the plastic or mixed-recyclables bin', 'Thin bags: bundle them together and hand them to a collection point that accepts them'],
+    },
+    avoid: {
+      ar: 'لا تحرق البلاستيك أبدًا ولا ترمه في البحر أو الشاطئ؛ يضر السلاحف والشعاب المرجانية.',
+      en: 'Never burn plastic or leave it on the beach or in the sea — it harms turtles and coral reefs.',
+    },
+    tip: {
+      ar: 'استخدم زجاجة مياه قابلة لإعادة الملء بدل شراء زجاجات جديدة كل يوم.',
+      en: 'Use a refillable water bottle instead of buying new bottles every day.',
+    },
+  },
+  paper: {
+    icon: '📄', color: '#b5823c',
+    name: { ar: 'الورق والكرتون', en: 'Paper & Cardboard' },
+    examples: {
+      ar: ['الكراسات والأوراق القديمة', 'الصحف والمجلات', 'علب الكرتون', 'أكياس الورق'],
+      en: ['Old notebooks and sheets', 'Newspapers and magazines', 'Cardboard boxes', 'Paper bags'],
+    },
+    recyclable: 'yes',
+    prepare: {
+      ar: ['أبقِ الورق جافًا ونظيفًا', 'افرد علب الكرتون', 'أزل الشريط اللاصق والدبابيس الكبيرة إن أمكن'],
+      en: ['Keep paper dry and clean', 'Flatten cardboard boxes', 'Remove tape and large staples if you can'],
+    },
+    disposal: {
+      ar: ['ضعه في صندوق الورق', 'الورق المتسخ بالزيت أو الطعام يذهب مع النفايات العضوية أو العامة'],
+      en: ['Put it in the paper bin', 'Paper soiled with oil or food goes with organic or general waste'],
+    },
+    avoid: {
+      ar: 'المناديل المستعملة والورق المبلل لا يُعاد تدويرهما.',
+      en: 'Used tissues and wet paper cannot be recycled.',
+    },
+    tip: {
+      ar: 'اكتب على وجهي الورقة قبل التخلص منها.',
+      en: 'Write on both sides of a sheet before throwing it away.',
+    },
+  },
+  glass: {
+    icon: '🫙', color: '#2fa58f',
+    name: { ar: 'الزجاج', en: 'Glass' },
+    examples: {
+      ar: ['برطمانات المربى والعسل', 'زجاجات المشروبات', 'زجاجات الصلصة'],
+      en: ['Jam and honey jars', 'Drink bottles', 'Sauce bottles'],
+    },
+    recyclable: 'yes',
+    prepare: {
+      ar: ['اشطف البرطمان', 'انزع الغطاء المعدني وضعه مع المعادن', 'لا تكسر الزجاج'],
+      en: ['Rinse the jar', 'Take off the metal lid and recycle it with metals', 'Do not break the glass'],
+    },
+    disposal: {
+      ar: ['ضعه في صندوق الزجاج', 'الزجاج المكسور: لفّه في ورق سميك واكتب عليه "زجاج مكسور" قبل التخلص منه'],
+      en: ['Put it in the glass bin', 'Broken glass: wrap it in thick paper and label it "broken glass" before disposal'],
+    },
+    avoid: {
+      ar: 'المرايا وزجاج النوافذ والأكواب الحرارية لا توضع مع زجاج العبوات.',
+      en: 'Mirrors, window glass and heat-proof cookware do not go with container glass.',
+    },
+    tip: {
+      ar: 'البرطمانات النظيفة ممتازة لحفظ الأقلام أو البذور.',
+      en: 'Clean jars are great for storing pens or seeds.',
+    },
+  },
+  metal: {
+    icon: '🥫', color: '#7a8794',
+    name: { ar: 'المعادن', en: 'Metal' },
+    examples: {
+      ar: ['علب المشروبات الغازية (ألومنيوم)', 'علب التونة والفول', 'ورق الألومنيوم النظيف', 'الأغطية المعدنية'],
+      en: ['Soda cans (aluminium)', 'Tuna and bean tins', 'Clean aluminium foil', 'Metal lids'],
+    },
+    recyclable: 'yes',
+    prepare: {
+      ar: ['أفرغ العلبة واشطفها', 'احذر من الحواف الحادة', 'اضغط علب الألومنيوم'],
+      en: ['Empty and rinse the can', 'Watch out for sharp edges', 'Crush aluminium cans'],
+    },
+    disposal: {
+      ar: ['ضعها في صندوق المعادن أو المواد القابلة لإعادة التدوير', 'الخردة الكبيرة تُسلَّم لتجار الخردة أو نقطة تجميع'],
+      en: ['Put it in the metal or mixed-recyclables bin', 'Large scrap goes to a scrap dealer or collection point'],
+    },
+    avoid: {
+      ar: 'علب البخاخات المضغوطة لا تُثقب ولا تُحرق.',
+      en: 'Never puncture or burn aerosol cans.',
+    },
+    tip: {
+      ar: 'يمكن إعادة تدوير الألومنيوم مرات كثيرة دون أن يفقد جودته.',
+      en: 'Aluminium can be recycled again and again without losing quality.',
+    },
+  },
+  organic: {
+    icon: '🍌', color: '#5aa63c',
+    name: { ar: 'المخلفات العضوية', en: 'Organic Waste' },
+    examples: {
+      ar: ['قشر الفاكهة والخضار', 'بقايا الطعام', 'أوراق الشجر', 'تفل الشاي والقهوة'],
+      en: ['Fruit and vegetable peels', 'Food leftovers', 'Leaves', 'Tea leaves and coffee grounds'],
+    },
+    recyclable: 'partly',
+    prepare: {
+      ar: ['افصلها عن البلاستيك والأكياس', 'قطّع البقايا الكبيرة'],
+      en: ['Separate it from plastic and bags', 'Cut large scraps into smaller pieces'],
+    },
+    disposal: {
+      ar: ['حوّلها إلى سماد (كمبوست) في المدرسة أو المنزل', 'أو ضعها في صندوق المخلفات العضوية'],
+      en: ['Turn it into compost at school or at home', 'Or put it in the organic waste bin'],
+    },
+    avoid: {
+      ar: 'لا تضع اللحوم والزيوت في الكمبوست المنزلي البسيط لأنها تجذب الحشرات.',
+      en: 'Keep meat and oil out of a simple home compost — they attract pests.',
+    },
+    tip: {
+      ar: 'خطط لكمية الطعام لتقليل الهدر من البداية.',
+      en: 'Plan food portions to reduce waste in the first place.',
+    },
+  },
+  electronic: {
+    icon: '🔌', color: '#7b5cd6',
+    name: { ar: 'المخلفات الإلكترونية', en: 'Electronic Waste' },
+    examples: {
+      ar: ['الهواتف القديمة', 'الشواحن والكابلات', 'السماعات', 'الأجهزة الصغيرة المعطلة'],
+      en: ['Old phones', 'Chargers and cables', 'Headphones', 'Broken small appliances'],
+    },
+    recyclable: 'special',
+    prepare: {
+      ar: ['احذف بياناتك الشخصية من الأجهزة', 'انزع البطاريات إن أمكن بأمان'],
+      en: ['Delete your personal data from devices', 'Remove batteries if it is safe to do so'],
+    },
+    disposal: {
+      ar: ['سلّمها لنقطة تجميع مخلفات إلكترونية أو مبادرة رسمية لجمعها', 'الأجهزة السليمة: تبرع بها أو أصلحها'],
+      en: ['Hand it to an e-waste collection point or an official collection scheme', 'Working devices: donate or repair them'],
+    },
+    avoid: {
+      ar: 'لا ترمِ الأجهزة الإلكترونية مع القمامة العادية ولا تفككها بالقوة.',
+      en: 'Do not throw electronics in general waste or break them open.',
+    },
+    tip: {
+      ar: 'إصلاح الجهاز أفضل للبيئة من شراء جهاز جديد.',
+      en: 'Repairing a device is better for the planet than buying a new one.',
+    },
+  },
+  textile: {
+    icon: '👕', color: '#d65c8b',
+    name: { ar: 'المنسوجات والملابس', en: 'Textiles & Clothes' },
+    examples: {
+      ar: ['الملابس القديمة', 'المناشف', 'الحقائب القماشية', 'الأحذية'],
+      en: ['Old clothes', 'Towels', 'Fabric bags', 'Shoes'],
+    },
+    recyclable: 'partly',
+    prepare: {
+      ar: ['اغسلها وجففها', 'اربط أزواج الأحذية معًا'],
+      en: ['Wash and dry them', 'Tie pairs of shoes together'],
+    },
+    disposal: {
+      ar: ['الملابس الصالحة: تبرع بها', 'التالفة: استخدمها كقطع تنظيف أو سلّمها لنقطة تجميع المنسوجات'],
+      en: ['Good clothes: donate them', 'Worn-out ones: use as cleaning rags or take them to a textile collection point'],
+    },
+    avoid: {
+      ar: 'الملابس المبللة أو المتعفنة لا يمكن التبرع بها.',
+      en: 'Wet or mouldy clothes cannot be donated.',
+    },
+    tip: {
+      ar: 'تبادل الملابس مع الأقارب والأصدقاء يقلل الهدر.',
+      en: 'Swapping clothes with family and friends reduces waste.',
+    },
+  },
+  hazardous: {
+    icon: '🔋', color: '#d64545',
+    name: { ar: 'المخلفات الخطرة', en: 'Hazardous Waste' },
+    examples: {
+      ar: ['البطاريات', 'المصابيح الموفرة', 'علب الدهانات', 'الأدوية منتهية الصلاحية'],
+      en: ['Batteries', 'Energy-saving bulbs', 'Paint cans', 'Expired medicines'],
+    },
+    recyclable: 'special',
+    prepare: {
+      ar: ['اطلب مساعدة شخص بالغ', 'احفظها في علبة مغلقة بعيدًا عن الحرارة', 'غطِّ أطراف بطاريات الليثيوم بشريط لاصق'],
+      en: ['Ask an adult for help', 'Keep them in a closed box away from heat', 'Tape the ends of lithium batteries'],
+    },
+    disposal: {
+      ar: ['سلّمها فقط لنقطة تجميع مخصصة للمخلفات الخطرة', 'الأدوية: اسأل الصيدلية عن طريقة التخلص الآمنة'],
+      en: ['Only hand them to a dedicated hazardous-waste collection point', 'Medicines: ask a pharmacy how to dispose of them safely'],
+    },
+    avoid: {
+      ar: 'لا تكسرها ولا تحرقها ولا ترمها مع القمامة العادية. لا تُستخدم في مشروعات إعادة الاستخدام.',
+      en: 'Do not break, burn or bin them with general waste. Not suitable for reuse projects.',
+    },
+    tip: {
+      ar: 'استخدم البطاريات القابلة لإعادة الشحن.',
+      en: 'Use rechargeable batteries.',
+    },
+  },
+};
+
+function guideFor(category) {
+  return GUIDE[category] || null;
+}
+
+return { CATEGORIES, GUIDE, guideFor };
+})();
+
+__m["js/ai/service.js"] = (() => {
+const { AIError } = __m["js/ai/errors.js"];
+const { createGroq, createGemini } = __m["js/ai/providers.js"];
+const { CATEGORIES } = __m["js/data/recycling.js"];
+
+
+
+
+const UNKNOWN_RETRY_COOLDOWN_S = 60;     // internal guard when a 429 gives no reset time (never shown as a reset time)
+const UNKNOWN_DAILY_COOLDOWN_S = 30 * 60; // internal guard for daily/monthly exhaustion without a reset time
+
+function createAIService(config, { now = () => Date.now() } = {}) {
+  const providers = {
+    groq: createGroq(config.ai.groq, config.aiTimeoutMs),
+    gemini: createGemini(config.ai.gemini, config.aiTimeoutMs),
+  };
+  const locks = new Map(); // key `${provider}:${model}` -> { until, code, retryKnown, permanent }
+
+  function chain() {
+    const list = [];
+    if (providers[config.ai.provider]) list.push(providers[config.ai.provider]);
+    if (config.ai.fallback && providers[config.ai.fallback]) list.push(providers[config.ai.fallback]);
+    return list;
+  }
+
+  function lockKey(p, task) { return `${p.name}:${p.modelFor(task)}`; }
+
+  function activeLock(p, task) {
+    const l = locks.get(lockKey(p, task));
+    if (!l) return null;
+    if (l.permanent || l.until > now()) return l;
+    locks.delete(lockKey(p, task));
+    return null;
+  }
+
+  function recordFailure(p, task, err) {
+    const key = lockKey(p, task);
+    if (['INVALID_KEY', 'ACCESS_DENIED', 'MODEL_UNAVAILABLE'].includes(err.code)) {
+      locks.set(key, { permanent: true, code: err.code, retryKnown: false, until: Infinity });
+    } else if (['RATE_LIMITED', 'QUOTA_DAILY', 'QUOTA_MONTHLY'].includes(err.code)) {
+      const known = err.retryAfterSeconds != null;
+      const secs = known ? err.retryAfterSeconds : err.code === 'RATE_LIMITED' ? UNKNOWN_RETRY_COOLDOWN_S : UNKNOWN_DAILY_COOLDOWN_S;
+      locks.set(key, { permanent: false, code: err.code, retryKnown: known, until: now() + secs * 1000 });
+    }
+  }
+
+  function lockError(p, task, l) {
+    const secs = l.permanent ? null : Math.max(1, Math.ceil((l.until - now()) / 1000));
+    const msg = {
+      INVALID_KEY: 'The AI service rejected the API key. An administrator must fix the server configuration.',
+      ACCESS_DENIED: 'The AI service denied access. An administrator must check the account.',
+      MODEL_UNAVAILABLE: 'The configured AI model is not available. An administrator must update the model name.',
+    }[l.code] || 'The AI usage limit was reached. Requests are paused to respect the limit.';
+    return new AIError(l.code, msg, {
+      status: l.permanent ? 503 : 429, provider: p.name,
+      retryAfterSeconds: l.retryKnown ? secs : null,
+    });
+  }
+
+  function status(task) {
+    if (config.ai.provider === 'none') return { available: false, code: 'NOT_CONFIGURED', reason: 'AI is disabled (AI_PROVIDER=none).' };
+    if (config.ai.provider.startsWith('invalid:')) return { available: false, code: 'NOT_CONFIGURED', reason: `Unknown AI_PROVIDER "${config.ai.provider.slice(8)}".` };
+    const list = chain();
+    const configured = list.filter((p) => p.configured());
+    if (!configured.length) return { available: false, code: 'NOT_CONFIGURED', reason: `Missing API key for ${list.map((p) => p.name).join(' / ')}.` };
+    for (const p of configured) {
+      if (!activeLock(p, task)) return { available: true, provider: p.name, model: p.modelFor(task) };
+    }
+    const p = configured[0];
+    const err = lockError(p, task, activeLock(p, task));
+    return { available: false, ...err.toJSON() };
+  }
+
+  async function run(task, req) {
+    const st = status(task);
+    if (!st.available && st.code === 'NOT_CONFIGURED') throw new AIError('NOT_CONFIGURED', st.reason, { status: 503 });
+    let lastErr = null;
+    for (const p of chain().filter((x) => x.configured())) {
+      const l = activeLock(p, task);
+      if (l) { lastErr = lockError(p, task, l); continue; }
+      try {
+        const out = await p.generate({ task, ...req });
+        return { ...out, provider: p.name };
+      } catch (err) {
+        if (!(err instanceof AIError)) throw err;
+        recordFailure(p, task, err);
+        lastErr = err;
+        if (!['RATE_LIMITED', 'QUOTA_DAILY', 'QUOTA_MONTHLY', 'PROVIDER_UNAVAILABLE', 'TIMEOUT', 'NETWORK', 'INVALID_KEY', 'ACCESS_DENIED', 'MODEL_UNAVAILABLE'].includes(err.code)) throw err;
+      }
+    }
+    throw lastErr || new AIError('NOT_CONFIGURED', 'No AI provider is configured.', { status: 503 });
+  }
+
+  async function scan({ image, lang }) {
+    const L = lang === 'ar' ? 'Arabic (simple Modern Standard Arabic for school students)' : 'English (simple, for school students)';
+    const system = `You are the waste-classification engine of Eco Mind AI, an environmental education app for students in Hurghada, Red Sea, Egypt.
+Look carefully at the photo and identify the main waste item. Reply with ONE JSON object only, no markdown, no extra text:
+{"is_waste_item": boolean, "item": string, "material": string, "category": one of ${JSON.stringify([...CATEGORIES, 'other'])},
+ "recyclable": "yes"|"partly"|"special"|"no",
+ "recycling_steps": [string, ...3-5], "disposal": [string, ...2-3],
+ "reuse_ideas": [{"title": string, "materials": [string], "steps": [string]} ...2-3],
+ "safety_note": string or null, "unclear_reason": string or null}
+Rules: write all text values in ${L}. If the photo is unclear or shows no waste item, set is_waste_item=false, explain in unclear_reason, and use empty arrays.
+Batteries, chemicals, medicines and sharp objects are "hazardous": give no reuse ideas, give a safety_note. Ideas must be safe for children.
+Do not invent numbers or statistics. Do not include a confidence score.`;
+    const out = await run('vision', {
+      system, image, maxTokens: 1400, temperature: 0.2,
+      messages: [{ role: 'user', content: 'Classify the waste item in this photo and return the JSON.' }],
+    });
+    const parsed = parseJsonObject(out.text);
+    if (!parsed) throw new AIError('BAD_AI_OUTPUT', 'The AI answer could not be read. Please try again.', { provider: out.provider });
+    return { provider: out.provider, model: out.model, rateLimit: out.rateLimit, result: normaliseScan(parsed) };
+  }
+
+  async function chat({ messages, lang }) {
+    const system = `You are "Eco Assistant" inside Eco Mind AI, an environmental education app used by school students in Hurghada, Red Sea, Egypt.
+Help with: environmental education, recycling and correct disposal, reducing waste, saving water and electricity at school, creative reuse, protecting the Red Sea and coral reefs.
+Answer in ${lang === 'ar' ? 'Arabic' : 'English'} unless the student writes in another language. Keep answers short (under 150 words), friendly and practical; use short bullet lists when helpful.
+Use the conversation history to understand follow-up questions. Safety first: for batteries, chemicals, broken glass or electricity, tell students to ask an adult.
+If asked about unrelated topics, politely steer back to the environment. Do not invent statistics; if unsure, say so.`;
+    const out = await run('chat', { system, messages, maxTokens: 700, temperature: 0.5 });
+    return { provider: out.provider, model: out.model, reply: out.text };
+  }
+
+  async function ideas({ category, item, exclude, lang }) {
+    const system = `You generate creative reuse (upcycling) ideas for school students in Egypt. Reply with ONE JSON object only:
+{"ideas":[{"title": string, "materials":[string], "steps":[string 3-5], "tip": string}]}
+Give exactly 3 ideas, written in ${lang === 'ar' ? 'Arabic' : 'English'}. Ideas must be safe for children (mention adult help for cutting or heat), cheap, and different from each other.
+Never suggest reusing batteries, chemicals, medicines or broken glass.`;
+    const avoid = (exclude || []).slice(0, 40).join(' | ');
+    const out = await run('chat', {
+      system, maxTokens: 1400, temperature: 0.9,
+      messages: [{ role: 'user', content: `Waste category: ${category}${item ? `; item: ${item}` : ''}.\nDo NOT repeat or closely resemble these ideas: ${avoid || '(none)'}` }],
+    });
+    const parsed = parseJsonObject(out.text);
+    if (!parsed || !Array.isArray(parsed.ideas)) throw new AIError('BAD_AI_OUTPUT', 'The AI answer could not be read. Please try again.', { provider: out.provider });
+    const seen = new Set((exclude || []).map(normTitle));
+    const list = [];
+    for (const raw of parsed.ideas) {
+      const title = str(raw?.title, 120);
+      if (!title || seen.has(normTitle(title))) continue;
+      seen.add(normTitle(title));
+      list.push({ title, materials: strArr(raw.materials, 10, 120), steps: strArr(raw.steps, 8, 300), tip: str(raw.tip, 300) });
+    }
+    return { provider: out.provider, model: out.model, ideas: list };
+  }
+
+  return { status, scan, chat, ideas, _locks: locks };
+}
+
+function parseJsonObject(text) {
+  if (!text) return null;
+  const t = String(text).replace(/```(?:json)?/gi, '').trim();
+  try { return JSON.parse(t); } catch { /* fall through */ }
+  const start = t.indexOf('{');
+  const end = t.lastIndexOf('}');
+  if (start >= 0 && end > start) {
+    try { return JSON.parse(t.slice(start, end + 1)); } catch { return null; }
+  }
+  return null;
+}
+
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const strArr = (v, n, max) => (Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean).slice(0, n) : []);
+const normTitle = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function normaliseScan(p) {
+  const category = [...CATEGORIES, 'other'].includes(p.category) ? p.category : 'other';
+  const recyclable = ['yes', 'partly', 'special', 'no'].includes(p.recyclable) ? p.recyclable : null;
+  return {
+    isWasteItem: p.is_waste_item !== false,
+    item: str(p.item, 120),
+    material: str(p.material, 120),
+    category,
+    recyclable,
+    recyclingSteps: strArr(p.recycling_steps, 6, 300),
+    disposal: strArr(p.disposal, 4, 300),
+    reuseIdeas: category === 'hazardous' ? [] : (Array.isArray(p.reuse_ideas) ? p.reuse_ideas : []).slice(0, 3).map((r) => ({
+      title: str(r?.title, 120), materials: strArr(r?.materials, 10, 120), steps: strArr(r?.steps, 8, 300),
+    })).filter((r) => r.title),
+    safetyNote: str(p.safety_note, 400) || null,
+    unclearReason: str(p.unclear_reason, 400) || null,
+    confidence: null, // the model does not provide a calibrated confidence score; we never display a made-up one
+  };
+}
+
+return { createAIService, parseJsonObject, normTitle, normaliseScan };
+})();
+
+__m["js/api.js"] = (() => {
+const { createAIService } = __m["js/ai/service.js"];
+const { AIError } = __m["js/ai/errors.js"];
+const { GUIDE } = __m["js/data/recycling.js"];
+
+
+
+
+const KEY = 'ecomind.ai';
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MODELS = {
+  groq: { baseUrl: 'https://api.groq.com/openai/v1', visionModel: 'qwen/qwen3.8-27b', chatModel: 'openai/gpt-oss-120b' },
+  gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta', visionModel: 'gemini-flash-lite-latest', chatModel: 'gemini-flash-lite-latest', fallbackModels: ['gemini-flash-latest'] },
+};
+
+const EMBEDDED = String(window.ECO_AI_KEY || '').trim();
+const PROXY = (/^https:\/\/[^\s"']+$/.test(String(window.ECO_AI_PROXY || '').trim()) ? String(window.ECO_AI_PROXY).trim().replace(/\/+$/, '') : '');
+const HAS_EMBEDDED = PROXY.length > 0 || (EMBEDDED.length > 8 && !/PASTE|ضع|هنا/i.test(EMBEDDED));
+function activeConfig() {
+  const own = getAIConfig();
+  if (own) return own;
+  if (PROXY) return { provider: 'gemini', key: 'relay', viaRelay: true };
+  return HAS_EMBEDDED ? { provider: 'gemini', key: EMBEDDED } : null;
+}
+function getAIConfig() {
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (c && (c.provider === 'groq' || c.provider === 'gemini') && typeof c.key === 'string') return c;
+  } catch { /* ignore */ }
+  return null;
+}
+let svc = null; let svcSig = '';
+function setAIConfig(provider, key) {
+  try { localStorage.setItem(KEY, JSON.stringify({ provider, key: String(key).trim() })); } catch { return false; }
+  svc = null; return true;
+}
+function clearAIConfig() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } svc = null; }
+
+function service() {
+  const c = activeConfig();
+  const sig = c ? c.provider + ':' + c.key : '';
+  if (svc && svcSig === sig) return svc;
+  const provider = c ? c.provider : 'groq';
+  const config = { aiTimeoutMs: 45000, ai: {
+    provider, fallback: '',
+    groq: { ...MODELS.groq, apiKey: c?.provider === 'groq' ? c.key : '' },
+    gemini: { ...MODELS.gemini, ...(c?.viaRelay ? { baseUrl: PROXY + '/v1beta' } : {}), apiKey: c?.provider === 'gemini' ? c.key : '' },
+  } };
+  svc = createAIService(config); svcSig = sig;
+  return svc;
+}
+
+const fail = (status, code, message) => ({ ok: false, status, error: { code, message, retryAfterSeconds: null, retryKnown: false } });
+function aiFail(err) {
+  if (err instanceof AIError) return { ok: false, status: err.status, error: err.toJSON() };
+  return fail(500, 'SERVER_ERROR', String(err?.message || err));
+}
+
+function checkImage(dataUrl) {
+  if (typeof dataUrl !== 'string' || !dataUrl) return fail(400, 'NO_IMAGE', 'No image was provided.');
+  const m = /^data:(image\/[a-z+.-]+);base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl);
+  if (!m) return fail(400, 'BAD_IMAGE', 'The image format is not valid.');
+  const mime = m[1].toLowerCase();
+  const base64 = m[2].replace(/\s+/g, '');
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(mime)) return fail(415, 'UNSUPPORTED_TYPE', 'Only JPEG, PNG or WEBP images are allowed.');
+  const bytes = Math.floor((base64.length * 3) / 4);
+  if (bytes > MAX_IMAGE_BYTES) return fail(413, 'TOO_LARGE', 'The image is too large.');
+  let head;
+  try { head = atob(base64.slice(0, 24)); } catch { return fail(400, 'BAD_IMAGE', 'The image is empty or damaged.'); }
+  const b = [...head].map((ch) => ch.charCodeAt(0));
+  const ok = mime === 'image/jpeg' ? (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff)
+    : mime === 'image/png' ? (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47)
+    : (head.slice(0, 4) === 'RIFF' && head.slice(8, 12) === 'WEBP');
+  if (bytes < 32 || !ok) return fail(415, 'UNSUPPORTED_TYPE', 'The file content does not match an allowed image type.');
+  return { ok: true, image: { mime, base64, bytes } };
+}
+
+function cleanMessages(messages) {
+  if (!Array.isArray(messages)) return null;
+  const clean = messages.slice(-12).map((m) => ({
+    role: m?.role === 'assistant' ? 'assistant' : 'user',
+    content: typeof m?.content === 'string' ? m.content.trim().slice(0, 2000) : '',
+  })).filter((m) => m.content);
+  while (clean.length && clean[0].role === 'assistant') clean.shift();
+  if (!clean.length || clean[clean.length - 1].role !== 'user') return null;
+  return clean;
+}
+
+const pickLang = (v) => (v === 'en' ? 'en' : 'ar');
+const notAvailable = () => Promise.resolve(fail(0, 'NETWORK', 'Server sync is not available.'));
+
+const api = {
+  status: async () => {
+    const s = service();
+    return { ok: true, status: 200, ai: { provider: activeConfig()?.provider || null, fallback: null, vision: s.status('vision'), chat: s.status('chat') } };
+  },
+  scan: async (imageDataUrl, lang) => {
+    const chk = checkImage(imageDataUrl);
+    if (!chk.ok) return chk;
+    try {
+      const out = await service().scan({ image: chk.image, lang: pickLang(lang) });
+      return { ok: true, status: 200, source: 'ai', provider: out.provider, model: out.model, rateLimit: out.rateLimit, result: out.result };
+    } catch (err) { return aiFail(err); }
+  },
+  chat: async (messages, lang) => {
+    const clean = cleanMessages(messages);
+    if (!clean) return fail(400, 'BAD_REQUEST', 'The last message must be from the user.');
+    try {
+      const out = await service().chat({ messages: clean, lang: pickLang(lang) });
+      return { ok: true, status: 200, source: 'ai', provider: out.provider, model: out.model, reply: out.reply };
+    } catch (err) { return aiFail(err); }
+  },
+  generateIdeas: async (category, item, exclude, lang) => {
+    category = String(category || '');
+    if (!GUIDE[category] && category !== 'other') return fail(400, 'BAD_REQUEST', 'Unknown category.');
+    if (category === 'hazardous') return fail(400, 'NOT_ALLOWED', 'Reuse ideas are not provided for hazardous waste.');
+    const ex = Array.isArray(exclude) ? exclude.filter((x) => typeof x === 'string').map((x) => x.slice(0, 120)).slice(0, 60) : [];
+    try {
+      const out = await service().ideas({ category, item: typeof item === 'string' ? item.slice(0, 120) : '', exclude: ex, lang: pickLang(lang) });
+      return { ok: true, status: 200, source: 'ai', provider: out.provider, model: out.model, ideas: out.ideas };
+    } catch (err) { return aiFail(err); }
+  },
+  getUser: notAvailable, putUser: notAvailable, deleteUser: notAvailable,
+};
+
+async function testAI() {
+  const c = activeConfig();
+  if (!c) return 'No key configured.';
+  const out = [`Provider: ${c.provider}  (key ends …${c.key.slice(-4)})`, `Page origin: ${location.protocol}//${location.host || '(local file)'}`];
+  const run = async (label, url, init, ms) => {
+    const t0 = Date.now(); const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const r = await fetch(url, { ...init, signal: ctrl.signal });
+      const body = (await r.text()).replace(/\s+/g, ' ').slice(0, 220);
+      return `${label}: HTTP ${r.status} in ${Date.now() - t0} ms — ${body}`;
+    } catch (e) { return `${label}: FAILED after ${Date.now() - t0} ms — ${e.name}: ${e.message}`; }
+    finally { clearTimeout(timer); }
+  };
+  if (c.provider === 'gemini') {
+    const m = MODELS.gemini;
+    out.push(await run('1) list model (simple GET)', `${m.baseUrl}/models/${m.chatModel}?key=${encodeURIComponent(c.key)}`, {}, 15000));
+    const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Say OK' }] }], generationConfig: { maxOutputTokens: 20 } });
+    const u = (model) => `${m.baseUrl}/models/${model}:generateContent`;
+    out.push('(running 4 variants at the same time, up to 25 s)');
+    const parts = await Promise.all([
+      ['2) header key + JSON', u(m.chatModel), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body }],
+      ['3) ?key= + JSON', u(m.chatModel) + '?key=' + encodeURIComponent(c.key), { method: 'POST', headers: { 'content-type': 'application/json' }, body }],
+      ['4) ?key= + text/plain (no preflight)', u(m.chatModel) + '?key=' + encodeURIComponent(c.key), { method: 'POST', headers: { 'content-type': 'text/plain' }, body }],
+      ['5) other model, ?key= + JSON', u('gemini-flash-latest') + '?key=' + encodeURIComponent(c.key), { method: 'POST', headers: { 'content-type': 'application/json' }, body }],
+    ].map(([label, url, init]) => run(label, url, init, 25000)));
+    out.push(...parts);
+  } else {
+    const m = MODELS.groq;
+    out.push(await run('1) list models (GET)', `${m.baseUrl}/models`, { headers: { authorization: 'Bearer ' + c.key } }, 15000));
+    out.push(await run('2) tiny question (POST)', `${m.baseUrl}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.key }, body: JSON.stringify({ model: m.chatModel, messages: [{ role: 'user', content: 'Say OK' }], max_tokens: 20 }) }, 30000));
+  }
+  return out.join('\n');
+}
+
+return { HAS_EMBEDDED, getAIConfig, setAIConfig, clearAIConfig, api, testAI };
+})();
+
+__m["js/data/challenges.js"] = (() => {
+
+
+const CHALLENGES = [
+  { id: 'lights-off', icon: '💡', type: 'manual', target: 5, points: 50,
+    title: { ar: 'حارس الطاقة', en: 'Energy Guardian' },
+    desc: { ar: 'أطفئ الأنوار والمراوح في فصل فارغ 5 مرات.', en: 'Switch off lights and fans in an empty classroom 5 times.' } },
+  { id: 'tap-check', icon: '🚰', type: 'manual', target: 5, points: 50,
+    title: { ar: 'صديق الماء', en: 'Water Friend' },
+    desc: { ar: 'أغلق صنبورًا مفتوحًا أو أبلغ عن صنبور يسرّب 5 مرات.', en: 'Close an open tap or report a leaking one 5 times.' } },
+  { id: 'litter-free', icon: '🧹', type: 'manual', target: 3, points: 40,
+    title: { ar: 'يوم بلا قمامة', en: 'Litter-Free Day' },
+    desc: { ar: 'اجعل مكانك في الفصل نظيفًا بلا قمامة لمدة 3 أيام.', en: 'Keep your classroom area litter-free for 3 days.' } },
+  { id: 'sort-week', icon: '♻️', type: 'manual', target: 7, points: 70,
+    title: { ar: 'أسبوع الفرز', en: 'Sorting Week' },
+    desc: { ar: 'افصل البلاستيك والورق عن باقي القمامة كل يوم لمدة أسبوع.', en: 'Separate plastic and paper from other waste every day for a week.' } },
+  { id: 'report-broken', icon: '🛠️', type: 'manual', target: 3, points: 40,
+    title: { ar: 'مراقب المدرسة', en: 'School Inspector' },
+    desc: { ar: 'أبلغ المسؤول عن 3 أعطال (مقبس، مصباح، درج مكسور).', en: 'Report 3 faults (socket, bulb, broken desk) to a staff member.' } },
+  { id: 'reuse-project', icon: '🎨', type: 'manual', target: 1, points: 60,
+    title: { ar: 'مشروع إعادة استخدام', en: 'Reuse Project' },
+    desc: { ar: 'نفّذ فكرة واحدة من أفكار إعادة الاستخدام.', en: 'Complete one creative reuse idea.' } },
+  { id: 'scan-five', icon: '📷', type: 'auto', metric: 'scans', target: 5, points: 50,
+    title: { ar: 'المستكشف الذكي', en: 'Smart Explorer' },
+    desc: { ar: 'افحص 5 مخلفات بالماسح (حقيقي أو تجريبي).', en: 'Scan 5 items with the scanner (real or demo).' } },
+  { id: 'ask-three', icon: '💬', type: 'auto', metric: 'chatMessages', target: 3, points: 30,
+    title: { ar: 'السائل الفضولي', en: 'Curious Mind' },
+    desc: { ar: 'اسأل المساعد البيئي 3 أسئلة.', en: 'Ask the Eco Assistant 3 questions.' } },
+  { id: 'save-three', icon: '⭐', type: 'auto', metric: 'savedIdeas', target: 3, points: 30,
+    title: { ar: 'جامع الأفكار', en: 'Idea Collector' },
+    desc: { ar: 'احفظ 3 أفكار لإعادة الاستخدام.', en: 'Save 3 reuse ideas.' } },
+];
+
+const ACHIEVEMENTS = [
+  { id: 'first-scan', icon: '🔍', test: (s) => s.scans >= 1,
+    title: { ar: 'أول فحص', en: 'First Scan' }, desc: { ar: 'أكملت أول فحص.', en: 'Completed your first scan.' } },
+  { id: 'real-ai-scan', icon: '🤖', test: (s) => s.realScans >= 1,
+    title: { ar: 'تحليل ذكي حقيقي', en: 'Real AI Analysis' }, desc: { ar: 'حللت صورة بالذكاء الاصطناعي الحقيقي.', en: 'Analysed a photo with real AI.' } },
+  { id: 'demo-explorer', icon: '🧪', test: (s) => s.demoScans >= 1,
+    title: { ar: 'مستكشف التجربة', en: 'Demo Explorer' }, desc: { ar: 'جربت وضع العرض التجريبي.', en: 'Tried Demo Mode.' } },
+  { id: 'first-save', icon: '💾', test: (s) => s.savedIdeas >= 1,
+    title: { ar: 'فكرة محفوظة', en: 'Idea Saved' }, desc: { ar: 'حفظت أول فكرة.', en: 'Saved your first idea.' } },
+  { id: 'first-challenge', icon: '🏁', test: (s) => s.completedChallenges >= 1,
+    title: { ar: 'أول تحدٍّ', en: 'First Challenge' }, desc: { ar: 'أكملت أول تحدٍّ.', en: 'Completed your first challenge.' } },
+  { id: 'three-challenges', icon: '🥉', test: (s) => s.completedChallenges >= 3,
+    title: { ar: 'بطل البيئة', en: 'Eco Hero' }, desc: { ar: 'أكملت 3 تحديات.', en: 'Completed 3 challenges.' } },
+  { id: 'all-challenges', icon: '🏆', test: (s) => s.completedChallenges >= CHALLENGES.length,
+    title: { ar: 'سفير البيئة', en: 'Eco Ambassador' }, desc: { ar: 'أكملت كل التحديات.', en: 'Completed every challenge.' } },
+  { id: 'chatter', icon: '🗨️', test: (s) => s.chatMessages >= 10,
+    title: { ar: 'محاور بيئي', en: 'Eco Talker' }, desc: { ar: 'أرسلت 10 رسائل للمساعد.', en: 'Sent 10 messages to the assistant.' } },
+  { id: 'points-200', icon: '🌱', test: (s) => s.points >= 200,
+    title: { ar: '200 نقطة خضراء', en: '200 Green Points' }, desc: { ar: 'جمعت 200 نقطة.', en: 'Earned 200 points.' } },
+];
+
+function challengeById(id) {
+  return CHALLENGES.find((c) => c.id === id) || null;
+}
+
+function computeStats(state) {
+  const ch = state.challenges || {};
+  const completed = Object.entries(ch).filter(([, v]) => v && v.completedAt).map(([k]) => k);
+  const pts = completed.reduce((sum, id) => sum + (challengeById(id)?.points || 0), 0);
+  const c = state.counters || {};
+  return {
+    scans: (c.realScans || 0) + (c.demoScans || 0),
+    realScans: c.realScans || 0,
+    demoScans: c.demoScans || 0,
+    chatMessages: c.chatMessages || 0,
+    savedIdeas: Object.keys(state.savedIdeas || {}).length,
+    joinedChallenges: Object.keys(ch).length,
+    completedChallenges: completed.length,
+    points: pts,
+  };
+}
+
+function earnedAchievementIds(state) {
+  const s = computeStats(state);
+  return ACHIEVEMENTS.filter((a) => a.test(s)).map((a) => a.id);
+}
+
+function challengeProgress(challenge, state) {
+  const entry = (state.challenges || {})[challenge.id];
+  if (challenge.type === 'auto') {
+    const s = computeStats(state);
+    return Math.min(challenge.target, s[challenge.metric] || 0);
+  }
+  return Math.min(challenge.target, entry?.progress || 0);
+}
+
+return { CHALLENGES, ACHIEVEMENTS, challengeById, computeStats, earnedAchievementIds, challengeProgress };
+})();
+
+__m["js/rules.js"] = (() => {
+const { CHALLENGES, ACHIEVEMENTS, challengeProgress, earnedAchievementIds } = __m["js/data/challenges.js"];
+
+
+function applyClientRules(state, before) {
+  const news = [];
+  for (const def of CHALLENGES) {
+    const entry = state.challenges[def.id];
+    if (entry && !entry.completedAt && challengeProgress(def, state) >= def.target) {
+      entry.completedAt = new Date().toISOString();
+      news.push({ kind: 'challenge', def });
+    }
+  }
+  for (const id of earnedAchievementIds(state)) {
+    if (!state.achievements[id]) {
+      state.achievements[id] = { earnedAt: new Date().toISOString() };
+      if (!before.achievements?.[id]) news.push({ kind: 'achievement', def: ACHIEVEMENTS.find((a) => a.id === id) });
+    }
+  }
+  return news;
+}
+
+return { applyClientRules };
+})();
+
+__m["js/store.js"] = (() => {
+const { api } = __m["js/api.js"];
+const { applyClientRules } = __m["js/rules.js"];
+
+
+
+const KEY = 'ecomind.state.v1';
+const UID_KEY = 'ecomind.uid';
+const DEFAULT_SETTINGS = { lang: 'ar', theme: 'auto', scannerMode: 'ai', textSize: 'normal', sync: false };
+
+const blank = () => ({
+  profile: { name: '', school: '', group: '', avatar: '🌱' },
+  settings: { ...DEFAULT_SETTINGS },
+  counters: { realScans: 0, demoScans: 0, chatMessages: 0 },
+  savedIdeas: {}, challenges: {}, achievements: {}, places: [], activity: [],
+});
+
+function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }
+
+function newId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  return [...b].map((x) => x.toString(16).padStart(2, '0')).join('').replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5');
+}
+
+let state = blank();
+let uid = safeGet(UID_KEY);
+const listeners = new Set();
+const syncInfo = { status: 'idle', lastSync: null, dirty: false };
+
+function load() {
+  if (!uid) { uid = newId(); safeSet(UID_KEY, uid); }
+  try {
+    const raw = JSON.parse(safeGet(KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      const b = blank();
+      state = { ...b, ...raw, profile: { ...b.profile, ...raw.profile }, settings: { ...b.settings, ...raw.settings }, counters: { ...b.counters, ...raw.counters } };
+    } else {
+      state = blank(); // Arabic by default; English via the header toggle or Settings
+    }
+  } catch { state = blank(); }
+  syncInfo.dirty = safeGet(KEY + '.dirty') === '1';
+  return state;
+}
+
+const getState = () => state;
+const getUid = () => uid;
+function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+
+function mutate(fn, { activity } = {}) {
+  const before = JSON.parse(JSON.stringify(state));
+  fn(state);
+  if (activity) {
+    state.activity.push({ at: new Date().toISOString(), ...activity });
+    state.activity = state.activity.slice(-100);
+  }
+  const news = applyClientRules(state, before);
+  persist();
+  for (const l of listeners) l(news);
+  return news;
+}
+
+function persist() {
+  safeSet(KEY, JSON.stringify(state));
+  syncInfo.dirty = true;
+  safeSet(KEY + '.dirty', '1');
+  scheduleSync();
+}
+
+let timer = null;
+function scheduleSync(delay = 1200) {
+  clearTimeout(timer);
+  timer = setTimeout(syncNow, delay);
+}
+
+async function syncNow() {
+  syncInfo.status = 'off'; return;
+  if (!state.settings.sync) { syncInfo.status = 'off'; notify(); return; }
+  if (!syncInfo.dirty && navigator.onLine) {
+    const res = await api.getUser(uid);
+    if (res.status === 404) { syncInfo.dirty = true; } else { if (res.ok) { syncInfo.status = 'ok'; syncInfo.lastSync = new Date(); notify(); } return; }
+  }
+  if (!syncInfo.dirty) return;
+  if (!navigator.onLine) { syncInfo.status = 'pending'; notify(); return; }
+  syncInfo.status = 'syncing';
+  const res = await api.putUser(uid, state);
+  if (res.ok) {
+    state.achievements = res.state.achievements;
+    for (const [k, v] of Object.entries(res.state.challenges)) if (state.challenges[k]) state.challenges[k].completedAt = v.completedAt;
+    safeSet(KEY, JSON.stringify(state));
+    syncInfo.dirty = false; safeSet(KEY + '.dirty', '0');
+    syncInfo.status = 'ok'; syncInfo.lastSync = new Date();
+  } else {
+    syncInfo.status = 'error';
+  }
+  notify();
+}
+
+function notify() { for (const l of listeners) l([]); }
+
+async function restoreFromCode(code) {
+  const res = await api.getUser(code.trim());
+  if (!res.ok) return false;
+  const b = blank();
+  const st = res.state;
+  state = { ...b, ...st, profile: { ...b.profile, ...st.profile }, settings: { ...b.settings, ...st.settings }, counters: { ...b.counters, ...st.counters } };
+  uid = code.trim(); safeSet(UID_KEY, uid);
+  safeSet(KEY, JSON.stringify(state));
+  syncInfo.dirty = false; syncInfo.status = 'ok'; syncInfo.lastSync = new Date();
+  notify();
+  return true;
+}
+
+function clearSavedIdeas() { mutate((s) => { s.savedIdeas = {}; }, { activity: { type: 'data', detail: 'clear-saved' } }); }
+
+function resetProgress() {
+  mutate((s) => { s.challenges = {}; s.achievements = {}; s.counters = { realScans: 0, demoScans: 0, chatMessages: 0 }; s.activity = []; });
+}
+
+function restoreDefaultSettings() { mutate((s) => { s.settings = { ...DEFAULT_SETTINGS, lang: s.settings.lang }; }); }
+
+async function deleteAllData() {
+  const res = navigator.onLine ? await api.deleteUser(uid) : { ok: false };
+  try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '.dirty'); localStorage.removeItem(UID_KEY); } catch { /* ignore */ }
+  try { sessionStorage.clear(); } catch { /* ignore */ }
+  uid = newId(); safeSet(UID_KEY, uid);
+  state = blank();
+  syncInfo.dirty = false; syncInfo.status = 'idle';
+  notify();
+  return res.ok;
+}
+
+window.addEventListener('online', () => scheduleSync(200));
+
+const exportState = () => JSON.stringify({ app: 'eco-mind-ai', version: 1, state }, null, 2);
+function importState(raw) {
+  const src = raw && typeof raw === 'object' && raw.state && typeof raw.state === 'object' ? raw.state : raw;
+  if (!src || typeof src !== 'object' || Array.isArray(src)) return false;
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const b = blank();
+  const str = (v, d, max = 120) => (typeof v === 'string' ? v.slice(0, max) : d);
+  const pick = (v, allowed, d) => (allowed.includes(v) ? v : d);
+  const p = obj(src.profile), s = obj(src.settings), c = obj(src.counters);
+  const num = (v) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
+  state = {
+    profile: { name: str(p.name, ''), school: str(p.school, ''), group: str(p.group, ''), avatar: str(p.avatar, b.profile.avatar, 8) },
+    settings: { lang: pick(s.lang, ['ar', 'en'], 'ar'), theme: pick(s.theme, ['auto', 'light', 'dark'], 'auto'), scannerMode: pick(s.scannerMode, ['ai', 'demo'], 'ai'), textSize: pick(s.textSize, ['normal', 'large'], 'normal'), sync: false },
+    counters: { realScans: num(c.realScans), demoScans: num(c.demoScans), chatMessages: num(c.chatMessages) },
+    savedIdeas: obj(src.savedIdeas), challenges: obj(src.challenges), achievements: obj(src.achievements),
+    places: arr(src.places).slice(0, 200), activity: arr(src.activity).slice(-100),
+  };
+  safeSet(KEY, JSON.stringify(state));
+  notify();
+  return true;
+}
+
+return { DEFAULT_SETTINGS, syncInfo, load, getState, getUid, subscribe, mutate, syncNow, restoreFromCode, clearSavedIdeas, resetProgress, restoreDefaultSettings, deleteAllData, exportState, importState };
+})();
+
+__m["js/data/ideas.js"] = (() => {
+
+
+const I = (id, category, difficulty, minutes, title, materials, steps, tip) =>
+  ({ id, category, difficulty, minutes, title, materials, steps, tip, source: 'builtin' });
+
+const IDEAS = [
+  I('pl-1', 'plastic', 'easy', 30,
+    { ar: 'أصيص زرع من زجاجة بلاستيك', en: 'Bottle planter' },
+    { ar: ['زجاجة بلاستيك 1.5 لتر', 'مقص (بمساعدة شخص بالغ)', 'تربة وبذور', 'ألوان'], en: ['1.5 L plastic bottle', 'Scissors (with an adult)', 'Soil and seeds', 'Paints'] },
+    { ar: ['اقطع الزجاجة من المنتصف', 'اثقب القاع ثقوبًا صغيرة للتصريف', 'لوّن الجزء الخارجي', 'املأه بالتربة وازرع البذور'], en: ['Cut the bottle in half', 'Poke small drainage holes in the bottom', 'Paint the outside', 'Fill with soil and plant the seeds'] },
+    { ar: 'ضعه في مكان به ضوء شمس غير مباشر.', en: 'Place it where it gets indirect sunlight.' }),
+  I('pl-2', 'plastic', 'easy', 20,
+    { ar: 'منظم أقلام من العبوات', en: 'Desk organiser from containers' },
+    { ar: ['3 عبوات بلاستيك نظيفة بأطوال مختلفة', 'قاعدة كرتون', 'غراء', 'ورق ملون'], en: ['3 clean plastic containers of different heights', 'Cardboard base', 'Glue', 'Coloured paper'] },
+    { ar: ['قص العبوات بارتفاعات مختلفة', 'غلّفها بالورق الملون', 'ألصقها على القاعدة', 'رتب فيها الأقلام والمساطر'], en: ['Cut the containers to different heights', 'Wrap them in coloured paper', 'Glue them onto the base', 'Fill with pens and rulers'] },
+    { ar: 'اصنع واحدًا لكل طاولة في الفصل.', en: 'Make one for each classroom table.' }),
+  I('pl-3', 'plastic', 'medium', 45,
+    { ar: 'مُغذّي طيور من زجاجة', en: 'Bottle bird feeder' },
+    { ar: ['زجاجة بلاستيك بغطائها', 'ملعقتان خشبيتان', 'خيط متين', 'حبوب للطيور'], en: ['Plastic bottle with cap', '2 wooden spoons', 'Strong string', 'Bird seed'] },
+    { ar: ['اثقب ثقبين متقابلين وأدخل ملعقة فيهما', 'كرر ذلك أسفلها بزاوية مختلفة', 'املأ الزجاجة بالحبوب', 'علّقها بالخيط من غصن شجرة'], en: ['Make two opposite holes and push a spoon through', 'Repeat lower down at a different angle', 'Fill the bottle with seed', 'Hang it from a branch with the string'] },
+    { ar: 'وسّع الثقب عند طرف الملعقة قليلًا لتخرج الحبوب.', en: 'Widen the hole at the spoon tip slightly so seed can flow.' }),
+  I('pl-4', 'plastic', 'medium', 60,
+    { ar: 'نظام ري بالتنقيط', en: 'Drip-irrigation bottle' },
+    { ar: ['زجاجة بلاستيك بغطائها', 'دبوس أو مسمار رفيع (بمساعدة شخص بالغ)', 'ماء'], en: ['Plastic bottle with cap', 'Pin or thin nail (with an adult)', 'Water'] },
+    { ar: ['اثقب الغطاء 2–3 ثقوب صغيرة', 'اقطع قاع الزجاجة', 'اغرس الزجاجة مقلوبة بجوار النبات', 'املأها بالماء من الأعلى'], en: ['Make 2–3 tiny holes in the cap', 'Cut off the bottom of the bottle', 'Push the bottle upside-down into the soil next to the plant', 'Fill it with water from the top'] },
+    { ar: 'يوفر الماء لأنه يروي الجذور مباشرة.', en: 'Saves water by watering the roots directly.' }),
+
+  I('pa-1', 'paper', 'easy', 30,
+    { ar: 'دفتر ملاحظات من أوراق مستعملة', en: 'Notebook from used paper' },
+    { ar: ['أوراق مكتوب على وجه واحد', 'كرتون للغلاف', 'دباسة أو خيط', 'ألوان'], en: ['Sheets used on one side', 'Cardboard for the cover', 'Stapler or string', 'Colours'] },
+    { ar: ['اجمع الأوراق والوجه الفارغ للأعلى', 'اقطع غلافين من الكرتون بنفس المقاس', 'ثبّت الأوراق بين الغلافين', 'زيّن الغلاف'], en: ['Stack the sheets blank side up', 'Cut two cardboard covers of the same size', 'Bind the sheets between the covers', 'Decorate the cover'] },
+    { ar: 'مناسب لكتابة المسودات.', en: 'Perfect for rough drafts.' }),
+  I('pa-2', 'paper', 'easy', 25,
+    { ar: 'صندوق تجميع ورق للفصل', en: 'Classroom paper-collection box' },
+    { ar: ['علبة كرتون كبيرة', 'ورق ملون', 'قلم عريض'], en: ['Large cardboard box', 'Coloured paper', 'Marker'] },
+    { ar: ['غلّف العلبة', 'اكتب عليها "ورق فقط"', 'ارسم رمز إعادة التدوير', 'ضعها بجوار باب الفصل'], en: ['Cover the box', 'Write "Paper only" on it', 'Draw the recycling symbol', 'Place it next to the classroom door'] },
+    { ar: 'عيّن طالبًا مسؤولًا أسبوعيًا لتفريغه.', en: 'Choose a student each week to empty it.' }),
+  I('pa-3', 'paper', 'medium', 90,
+    { ar: 'ورق معاد تدويره يدويًا', en: 'Handmade recycled paper' },
+    { ar: ['ورق ممزق', 'ماء', 'خلاط (بمساعدة شخص بالغ)', 'شبكة أو منخل', 'قطعة قماش'], en: ['Torn paper', 'Water', 'Blender (with an adult)', 'Mesh screen or sieve', 'Cloth'] },
+    { ar: ['انقع الورق الممزق في الماء ساعة', 'اخلطه حتى يصبح عجينة', 'افرد العجينة على الشبكة', 'اضغطها على القماش لإخراج الماء', 'اتركها تجف يومًا كاملًا'], en: ['Soak the torn paper for an hour', 'Blend it into pulp', 'Spread the pulp on the mesh', 'Press it onto the cloth to remove water', 'Let it dry for a full day'] },
+    { ar: 'أضف بتلات زهور للعجينة لشكل جميل.', en: 'Add flower petals to the pulp for a nice look.' }),
+  I('pa-4', 'paper', 'easy', 20,
+    { ar: 'أصص بذور من لفافات المناديل', en: 'Seed starters from paper rolls' },
+    { ar: ['لفافات كرتون', 'مقص', 'تربة', 'بذور'], en: ['Cardboard rolls', 'Scissors', 'Soil', 'Seeds'] },
+    { ar: ['قص 4 شقوق في طرف اللفافة', 'اثنِ الشقوق لتكوين قاع', 'املأها بالتربة', 'ازرع البذرة واسقها'], en: ['Cut 4 slits at one end of the roll', 'Fold the flaps to make a base', 'Fill with soil', 'Plant the seed and water it'] },
+    { ar: 'يمكن زراعة الأصيص كله في الأرض لأنه يتحلل.', en: 'Plant the whole pot in the ground — it breaks down.' }),
+
+  I('gl-1', 'glass', 'easy', 20,
+    { ar: 'برطمان حفظ الأدوات', en: 'Supply jar' },
+    { ar: ['برطمان زجاجي نظيف', 'خيط أو شريط', 'ملصق'], en: ['Clean glass jar', 'String or ribbon', 'Label'] },
+    { ar: ['انزع الملصق القديم بالماء الدافئ', 'لف الخيط حول عنق البرطمان', 'أضف ملصقًا باسم الأدوات', 'رتب فيه الأقلام أو الأزرار'], en: ['Soak off the old label in warm water', 'Wrap string around the neck', 'Add a label', 'Store pens or buttons in it'] },
+    { ar: 'تعامل مع الزجاج بحذر.', en: 'Handle glass carefully.' }),
+  I('gl-2', 'glass', 'medium', 40,
+    { ar: 'حديقة صغيرة داخل برطمان', en: 'Jar mini-garden (terrarium)' },
+    { ar: ['برطمان واسع الفوهة', 'حصى صغير', 'تربة', 'نبات صغير أو صبار'], en: ['Wide-mouth jar', 'Small pebbles', 'Soil', 'Small plant or cactus'] },
+    { ar: ['ضع طبقة حصى في القاع', 'أضف طبقة تربة', 'ازرع النبات', 'رش قليلًا من الماء'], en: ['Put a layer of pebbles at the bottom', 'Add a layer of soil', 'Plant the plant', 'Spray a little water'] },
+    { ar: 'الصبار يحتاج ماء قليلًا جدًا.', en: 'Cacti need very little water.' }),
+  I('gl-3', 'glass', 'easy', 15,
+    { ar: 'فانوس من برطمان', en: 'Jar lantern' },
+    { ar: ['برطمان', 'ألوان زجاج', 'مصباح LED صغير يعمل بالبطارية'], en: ['Jar', 'Glass paints', 'Small battery LED light'] },
+    { ar: ['ارسم أشكالًا على البرطمان', 'اتركه يجف', 'ضع مصباح LED داخله'], en: ['Paint shapes on the jar', 'Let it dry', 'Put the LED light inside'] },
+    { ar: 'استخدم LED بدل الشموع للأمان.', en: 'Use an LED instead of a candle for safety.' }),
+  I('gl-4', 'glass', 'easy', 15,
+    { ar: 'مزهرية من زجاجة', en: 'Bottle vase' },
+    { ar: ['زجاجة زجاجية', 'خيط جوت', 'غراء'], en: ['Glass bottle', 'Jute string', 'Glue'] },
+    { ar: ['نظف الزجاجة', 'لف الخيط حولها مع الغراء', 'ضع فيها أغصانًا أو زهورًا'], en: ['Clean the bottle', 'Wrap the string around it with glue', 'Add branches or flowers'] },
+    { ar: 'جميلة لتزيين مكتب المدرسة.', en: 'Nice for decorating the school office.' }),
+
+  I('me-1', 'metal', 'easy', 20,
+    { ar: 'حامل أقلام من علبة معدنية', en: 'Tin-can pen holder' },
+    { ar: ['علبة معدنية نظيفة', 'شريط لاصق لتغطية الحافة', 'ورق ملون أو خيط'], en: ['Clean tin can', 'Tape to cover the rim', 'Coloured paper or yarn'] },
+    { ar: ['غطِّ الحافة الحادة بالشريط', 'غلّف العلبة', 'زيّنها'], en: ['Cover the sharp rim with tape', 'Wrap the can', 'Decorate it'] },
+    { ar: 'تأكد من عدم وجود حواف حادة.', en: 'Make sure no sharp edges remain.' }),
+  I('me-2', 'metal', 'medium', 40,
+    { ar: 'أصيص معلق من العلب', en: 'Hanging tin planters' },
+    { ar: ['علب معدنية', 'مسمار ومطرقة (بمساعدة شخص بالغ)', 'حبل', 'تربة ونباتات'], en: ['Tin cans', 'Nail and hammer (with an adult)', 'Rope', 'Soil and plants'] },
+    { ar: ['اثقب ثقوب تصريف في القاع', 'اثقب ثقبين جانبيين للحبل', 'لوّن العلب', 'ازرع وعلّق'], en: ['Punch drainage holes in the bottom', 'Punch two side holes for the rope', 'Paint the cans', 'Plant and hang'] },
+    { ar: 'مناسبة لزراعة النعناع والريحان.', en: 'Great for mint and basil.' }),
+  I('me-3', 'metal', 'medium', 30,
+    { ar: 'لعبة رمي الحلقات', en: 'Can ring-toss game' },
+    { ar: ['6 علب', 'ألوان', 'حلقات من كرتون'], en: ['6 cans', 'Paints', 'Cardboard rings'] },
+    { ar: ['لوّن العلب وارقمها بالنقاط', 'رتبها هرمًا', 'اقطع حلقات من الكرتون', 'العب مع زملائك'], en: ['Paint the cans and number their points', 'Stack them as a pyramid', 'Cut rings from cardboard', 'Play with classmates'] },
+    { ar: 'لعبة رائعة ليوم البيئة في المدرسة.', en: 'A fun game for the school environment day.' }),
+  I('me-4', 'metal', 'easy', 15,
+    { ar: 'جرس رياح من الأغطية المعدنية', en: 'Lid wind chime' },
+    { ar: ['أغطية معدنية', 'خيط', 'عصا'], en: ['Metal lids', 'String', 'A stick'] },
+    { ar: ['اثقب كل غطاء ثقبًا صغيرًا (بمساعدة شخص بالغ)', 'اربط الأغطية بخيوط', 'علّق الخيوط على العصا'], en: ['Punch a small hole in each lid (with an adult)', 'Tie the lids to strings', 'Hang the strings from the stick'] },
+    { ar: 'علّقه قرب نافذة.', en: 'Hang it near a window.' }),
+
+  I('or-1', 'organic', 'medium', 40,
+    { ar: 'صندوق كمبوست مدرسي', en: 'School compost bin' },
+    { ar: ['صندوق أو برميل به ثقوب', 'قشور فاكهة وخضار', 'أوراق جافة', 'ماء'], en: ['Box or barrel with holes', 'Fruit and vegetable peels', 'Dry leaves', 'Water'] },
+    { ar: ['ضع طبقة أوراق جافة', 'أضف القشور', 'غطها بأوراق جافة', 'قلّب الخليط أسبوعيًا ورشه بالماء'], en: ['Add a layer of dry leaves', 'Add the peels', 'Cover with dry leaves', 'Turn and moisten it weekly'] },
+    { ar: 'السماد يصبح جاهزًا بعد بضعة أسابيع إلى أشهر.', en: 'Compost is ready after a few weeks to months.' }),
+  I('or-2', 'organic', 'easy', 10,
+    { ar: 'إعادة زراعة بقايا الخضار', en: 'Regrow vegetable scraps' },
+    { ar: ['قاعدة بصل أخضر أو خس', 'كوب ماء'], en: ['Base of spring onion or lettuce', 'Cup of water'] },
+    { ar: ['ضع القاعدة في الماء', 'غيّر الماء يوميًا', 'راقب النمو خلال أيام'], en: ['Put the base in water', 'Change the water daily', 'Watch it grow within days'] },
+    { ar: 'سجّل النمو بالصور كتجربة علمية.', en: 'Track growth with photos as a science experiment.' }),
+  I('or-3', 'organic', 'easy', 15,
+    { ar: 'سماد قشر الموز للنباتات', en: 'Banana-peel plant feed' },
+    { ar: ['قشور موز', 'برطمان ماء'], en: ['Banana peels', 'Jar of water'] },
+    { ar: ['قطّع القشور', 'انقعها في الماء يومين', 'اسقِ النباتات بالماء'], en: ['Chop the peels', 'Soak them in water for two days', 'Water plants with it'] },
+    { ar: 'ضع القشور المتبقية في الكمبوست.', en: 'Put the leftover peels in the compost.' }),
+  I('or-4', 'organic', 'easy', 20,
+    { ar: 'ألوان طبيعية من قشور الطعام', en: 'Natural dyes from food scraps' },
+    { ar: ['قشر بصل أو رمان', 'ماء', 'إناء (بمساعدة شخص بالغ)', 'قطعة قماش قطنية'], en: ['Onion or pomegranate skins', 'Water', 'Pot (with an adult)', 'Cotton cloth'] },
+    { ar: ['اغلِ القشور في الماء', 'صفِّ الماء الملون', 'اغمر القماش واتركه ساعة', 'جففه'], en: ['Boil the skins in water', 'Strain the coloured water', 'Soak the cloth for an hour', 'Dry it'] },
+    { ar: 'قشر البصل يعطي لونًا ذهبيًا.', en: 'Onion skins give a golden colour.' }),
+
+  I('el-1', 'electronic', 'easy', 15,
+    { ar: 'منظم كابلات', en: 'Cable organiser' },
+    { ar: ['لفافات كرتون', 'علبة أحذية', 'قلم'], en: ['Cardboard rolls', 'Shoe box', 'Pen'] },
+    { ar: ['اطوِ كل كابل داخل لفافة', 'اكتب اسم الكابل على اللفافة', 'رتب اللفافات في العلبة'], en: ['Coil each cable into a roll', 'Write the cable name on the roll', 'Line the rolls up in the box'] },
+    { ar: 'يحميك من شراء كابلات لا تحتاجها.', en: 'Stops you buying cables you already have.' }),
+  I('el-2', 'electronic', 'easy', 30,
+    { ar: 'ركن تجميع المخلفات الإلكترونية', en: 'E-waste collection corner' },
+    { ar: ['صندوق كرتون متين', 'ملصقات', 'ورقة تعليمات'], en: ['Strong cardboard box', 'Stickers', 'Instruction sheet'] },
+    { ar: ['جهز الصندوق واكتب عليه "مخلفات إلكترونية فقط – بدون بطاريات"', 'ضعه في مكان آمن بإذن الإدارة', 'سلّم المحتويات لنقطة تجميع معتمدة'], en: ['Label the box "E-waste only — no batteries"', 'Place it somewhere safe with permission from the school', 'Hand the contents to an approved collection point'] },
+    { ar: 'البطاريات تُجمع منفصلة.', en: 'Collect batteries separately.' }),
+  I('el-3', 'electronic', 'easy', 20,
+    { ar: 'حامل هاتف من علبة قديمة', en: 'Phone stand from an old case' },
+    { ar: ['علبة كرتون صغيرة أو غلاف قرص قديم', 'مقص', 'غراء'], en: ['Small cardboard box or old CD case', 'Scissors', 'Glue'] },
+    { ar: ['اقطع شكل مثلث مائل', 'اصنع حافة صغيرة للهاتف', 'ثبّت الأجزاء بالغراء'], en: ['Cut a tilted triangle shape', 'Make a small ledge for the phone', 'Glue the parts together'] },
+    { ar: 'جرّبه قبل التزيين.', en: 'Test it before decorating.' }),
+  I('el-4', 'electronic', 'medium', 30,
+    { ar: 'لوحة فنية من أقراص CD', en: 'CD mosaic art' },
+    { ar: ['أقراص CD قديمة', 'مقص قوي (بمساعدة شخص بالغ)', 'لوح كرتون', 'غراء'], en: ['Old CDs', 'Strong scissors (with an adult)', 'Cardboard board', 'Glue'] },
+    { ar: ['قص الأقراص قطعًا صغيرة', 'ارسم تصميمًا على اللوح', 'ألصق القطع لتكوين فسيفساء'], en: ['Cut the CDs into small pieces', 'Draw a design on the board', 'Glue the pieces as a mosaic'] },
+    { ar: 'ارتدِ قفازات؛ الحواف قد تكون حادة.', en: 'Wear gloves — edges can be sharp.' }),
+
+  I('tx-1', 'textile', 'easy', 20,
+    { ar: 'حقيبة تسوق من تيشيرت قديم', en: 'No-sew T-shirt bag' },
+    { ar: ['تيشيرت قديم', 'مقص'], en: ['Old T-shirt', 'Scissors'] },
+    { ar: ['اقطع الأكمام', 'وسّع فتحة الرقبة', 'قص أشرطة في القاع', 'اربط الأشرطة معًا'], en: ['Cut off the sleeves', 'Widen the neck opening', 'Cut strips along the bottom', 'Knot the strips together'] },
+    { ar: 'بديل رائع للأكياس البلاستيكية.', en: 'A great replacement for plastic bags.' }),
+  I('tx-2', 'textile', 'easy', 15,
+    { ar: 'قطع تنظيف من الملابس التالفة', en: 'Cleaning cloths from worn clothes' },
+    { ar: ['ملابس قطنية تالفة', 'مقص'], en: ['Worn cotton clothes', 'Scissors'] },
+    { ar: ['اغسل الملابس', 'قصها مربعات', 'استخدمها لتنظيف الطاولات والسبورة'], en: ['Wash the clothes', 'Cut them into squares', 'Use them to clean desks and boards'] },
+    { ar: 'تقلل استخدام المناديل الورقية.', en: 'Reduces paper-towel use.' }),
+  I('tx-3', 'textile', 'medium', 45,
+    { ar: 'وسادة من قطع القماش', en: 'Patchwork cushion' },
+    { ar: ['قطع قماش', 'إبرة وخيط', 'حشو من قصاصات قماش'], en: ['Fabric scraps', 'Needle and thread', 'Stuffing from fabric offcuts'] },
+    { ar: ['خِط القطع لتكوين وجهين', 'خِط الوجهين معًا مع ترك فتحة', 'احشُها ثم أغلق الفتحة'], en: ['Sew scraps into two panels', 'Sew the panels together leaving a gap', 'Stuff it and close the gap'] },
+    { ar: 'استخدم قصاصات القماش الصغيرة للحشو.', en: 'Use the tiny offcuts as stuffing.' }),
+  I('tx-4', 'textile', 'easy', 30,
+    { ar: 'سجادة صغيرة مضفّرة', en: 'Braided mini-rug' },
+    { ar: ['أشرطة قماش طويلة', 'إبرة وخيط'], en: ['Long fabric strips', 'Needle and thread'] },
+    { ar: ['اضفر ثلاثة أشرطة معًا', 'لف الضفيرة دائريًا', 'ثبّت اللفات بالخياطة'], en: ['Braid three strips together', 'Coil the braid into a circle', 'Stitch the coils in place'] },
+    { ar: 'كلما كانت الأشرطة أطول كانت السجادة أكبر.', en: 'Longer strips make a bigger rug.' }),
+];
+
+function ideasFor(category) {
+  return IDEAS.filter((i) => i.category === category);
+}
+
+function ideaById(id) {
+  return IDEAS.find((i) => i.id === id) || null;
+}
+
+return { IDEAS, ideasFor, ideaById };
+})();
+
+__m["js/data/demo.js"] = (() => {
+
+
+const DEMO_SAMPLES = [
+  { id: 'bottle', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2U4ZjRmYiIvPjxyZWN0IHg9Ijg0IiB5PSIyMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzFkNmZiOCIvPjxwYXRoIGQ9Ik04MCA0MGg0MHYxOGMwIDggMTggMTQgMTggMzR2ODBjMCA4LTYgMTItMTQgMTJINzZjLTggMC0xNC00LTE0LTEyVjkyYzAtMjAgMTgtMjYgMTgtMzR6IiBmaWxsPSIjOWZkM2Y1IiBzdHJva2U9IiMyYjhiZDYiIHN0cm9rZS13aWR0aD0iNCIvPjxyZWN0IHg9IjY2IiB5PSIxMDUiIHdpZHRoPSI2OCIgaGVpZ2h0PSIzNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgiLz48cGF0aCBkPSJNOTAgMTE2bDggOCAxNC0xNCIgc3Ryb2tlPSIjMmI4YmQ2IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiLz48L3N2Zz4K', category: 'plastic', recyclable: 'yes',
+    item: { ar: 'زجاجة مياه بلاستيك', en: 'Plastic water bottle' },
+    material: { ar: 'بلاستيك PET', en: 'PET plastic' } },
+  { id: 'can', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2VlZjBmMiIvPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI0MCIgcng9IjQyIiByeT0iMTIiIGZpbGw9IiNiOGMyY2MiLz48cmVjdCB4PSI1OCIgeT0iNDAiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjIiIGZpbGw9IiNkNjQ1NDUiLz48ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTYyIiByeD0iNDIiIHJ5PSIxMiIgZmlsbD0iIzlhMmYyZiIvPjxyZWN0IHg9IjU4IiB5PSI4MCIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjQwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuODUiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEyIiBmaWxsPSIjZDY0NTQ1Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjQwIiByeD0iMTQiIHJ5PSI0IiBmaWxsPSIjN2E4Nzk0Ii8+PC9zdmc+Cg==', category: 'metal', recyclable: 'yes',
+    item: { ar: 'علبة مشروب غازي', en: 'Soda can' },
+    material: { ar: 'ألومنيوم', en: 'Aluminium' } },
+  { id: 'newspaper', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y3ZjFlNiIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC02IDEwMCAxMDApIj48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTMwIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNiNTgyM2MiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjUyIiB5PSI1MiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNWI0YTMzIi8+PHJlY3QgeD0iNTIiIHk9Ijc4IiB3aWR0aD0iNDQiIGhlaWdodD0iNDAiIGZpbGw9IiNjZGI4OTQiLz48ZyBmaWxsPSIjOWI4YjczIj48cmVjdCB4PSIxMDQiIHk9IjgwIiB3aWR0aD0iNDQiIGhlaWdodD0iNSIvPjxyZWN0IHg9IjEwNCIgeT0iOTIiIHdpZHRoPSI0NCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iMTA0IiB5PSIxMDQiIHdpZHRoPSI0NCIgaGVpZ2h0PSI1Ii8+PHJlY3QgeD0iNTIiIHk9IjEyOCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjUiLz48cmVjdCB4PSI1MiIgeT0iMTQwIiB3aWR0aD0iOTYiIGhlaWdodD0iNSIvPjxyZWN0IHg9IjUyIiB5PSIxNTIiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1Ii8+PC9nPjwvZz48L3N2Zz4K', category: 'paper', recyclable: 'yes',
+    item: { ar: 'جريدة قديمة', en: 'Old newspaper' },
+    material: { ar: 'ورق', en: 'Paper' } },
+  { id: 'jar', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2U5ZjdmMyIvPjxyZWN0IHg9IjY2IiB5PSIzMCIgd2lkdGg9IjY4IiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2M5YTIyNyIvPjxwYXRoIGQ9Ik02MiA1NGg3NmM2IDAgMTAgNiAxMCAxNHY5MmMwIDgtNiAxNC0xNCAxNEg2NmMtOCAwLTE0LTYtMTQtMTRWNjhjMC04IDQtMTQgMTAtMTR6IiBmaWxsPSIjYmZlYWRmIiBzdHJva2U9IiMyZmE1OGYiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2MiIgeT0iOTYiIHdpZHRoPSI3NiIgaGVpZ2h0PSIzNiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTc4IDc2YzAtNiA0LTEwIDgtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K', category: 'glass', recyclable: 'yes',
+    item: { ar: 'برطمان زجاجي', en: 'Glass jar' },
+    material: { ar: 'زجاج مع غطاء معدني', en: 'Glass with a metal lid' } },
+  { id: 'banana', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2YxZjhlOSIvPjxwYXRoIGQ9Ik01MCA2MGMyMCA3MCA3MCAxMDAgMTEwIDkyLTEwIDE0LTYwIDI2LTEwMC0xNEM0MCAxMTYgMzYgODQgNTAgNjB6IiBmaWxsPSIjZjJkMzNiIiBzdHJva2U9IiNhODhhMTIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02MCA3MmMtNC0xNCAyLTIyIDgtMjYiIHN0cm9rZT0iIzVhNDMxMCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNOTAgMTIwYy0xMCAxMC0zMCAxNC00NCA4TTExMCAxMzBjMCAxNC0xMCAzMC0yMiAzNiIgc3Ryb2tlPSIjZTBiOTJhIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48L3N2Zz4K', category: 'organic', recyclable: 'partly',
+    item: { ar: 'قشر موز', en: 'Banana peel' },
+    material: { ar: 'مخلفات عضوية', en: 'Organic matter' } },
+  { id: 'battery', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZkZWNlYyIvPjxyZWN0IHg9Ijg4IiB5PSIzNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzdhODc5NCIvPjxyZWN0IHg9IjY4IiB5PSI0NiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjEyNCIgcng9IjgiIGZpbGw9IiMzMzMiLz48cmVjdCB4PSI2OCIgeT0iNDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiNkNmE2NDUiLz48dGV4dCB4PSIxMDAiIHk9IjE0MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM0IiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+QUE8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSI3OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI4IiBmaWxsPSIjMzMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+KzwvdGV4dD48L3N2Zz4K', category: 'hazardous', recyclable: 'special',
+    item: { ar: 'بطارية AA', en: 'AA battery' },
+    material: { ar: 'معادن وكيماويات', en: 'Metals and chemicals' } },
+];
+
+function demoSampleById(id) {
+  return DEMO_SAMPLES.find((s) => s.id === id) || null;
+}
+
+return { DEMO_SAMPLES, demoSampleById };
+})();
+
+__m["js/data/places.js"] = (() => {
+
+
+const DEFAULT_CENTER = { lat: 27.2579, lng: 33.8116, zoom: 12 }; // Hurghada, Red Sea
+
+const KNOWN_PLACES = [
+  {
+    id: 'hepca-plant',
+    name: { ar: 'مصنع إدارة المخلفات الصلبة بالغردقة – هيبكا', en: 'HEPCA Hurghada Solid Waste Management Plant' },
+    accepts: ['plastic', 'paper', 'metal', 'organic'],
+    info: {
+      ar: 'مصنع فرز وإعادة تدوير يديره هيبكا يفصل العضوي والبلاستيك والمعادن والورق. اتصل بهيبكا قبل الزيارة.',
+      en: 'Sorting and recycling plant run by HEPCA that separates organics, plastic, metal and paper. Contact HEPCA before visiting.',
+    },
+    query: 'HEPCA Solid Waste Management Plant Hurghada',
+    website: 'https://hepca.org/facilities/hurghada-solid-waste-management-plant',
+  },
+  {
+    id: 'hepca-org',
+    name: { ar: 'جمعية هيبكا لحماية البيئة', en: 'HEPCA (Hurghada Environmental Protection & Conservation Association)' },
+    accepts: [],
+    info: {
+      ar: 'تدير منظومة جمع المخلفات في الغردقة؛ يمكن سؤالها عن نقاط التجميع ومبادرات المدارس.',
+      en: 'Runs waste collection in Hurghada; ask them about collection points and school initiatives.',
+    },
+    query: 'HEPCA Hurghada',
+    website: 'https://www.hepca.org/solidwaste-management',
+  },
+];
+
+const PLACE_TYPES = ['plastic', 'paper', 'glass', 'metal', 'organic', 'electronic', 'textile', 'hazardous'];
+
+function directionsUrl(place) {
+  if (place.lat != null && place.lng != null) {
+    return `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query || '')}`;
+}
+
+return { DEFAULT_CENTER, KNOWN_PLACES, PLACE_TYPES, directionsUrl };
+})();
+
+__m["js/fallback-assistant.js"] = (() => {
+const { GUIDE } = __m["js/data/recycling.js"];
+const { ideasFor } = __m["js/data/ideas.js"];
+
+
+
+const KEYWORDS = {
+  plastic: ['plastic', 'bottle', 'bag', 'بلاستيك', 'زجاجة بلاستيك', 'كيس', 'أكياس', 'زجاجه', 'عبوة'],
+  paper: ['paper', 'cardboard', 'newspaper', 'notebook', 'ورق', 'كرتون', 'جريدة', 'جرائد', 'كراسة', 'كشكول'],
+  glass: ['glass', 'jar', 'زجاج', 'برطمان', 'قزاز'],
+  metal: ['metal', 'can', 'tin', 'aluminium', 'aluminum', 'معدن', 'علبة', 'علب', 'كانز', 'ألومنيوم', 'المنيوم'],
+  organic: ['food', 'peel', 'organic', 'compost', 'banana', 'طعام', 'أكل', 'قشر', 'عضوي', 'سماد', 'كمبوست', 'موز'],
+  electronic: ['phone', 'charger', 'cable', 'electronic', 'e-waste', 'laptop', 'هاتف', 'موبايل', 'شاحن', 'سلك', 'إلكتروني', 'الكتروني'],
+  textile: ['cloth', 'clothes', 'shirt', 'textile', 'shoe', 'ملابس', 'قماش', 'تيشيرت', 'هدوم', 'حذاء'],
+  hazardous: ['battery', 'batteries', 'paint', 'medicine', 'bulb', 'بطارية', 'بطاريات', 'دهان', 'دواء', 'أدوية', 'لمبة'],
+};
+
+const TOPICS = {
+  water: { kw: ['water', 'tap', 'leak', 'ماء', 'مياه', 'صنبور', 'حنفية', 'تسريب'],
+    ar: ['أغلق الصنبور جيدًا بعد الاستخدام.', 'أبلغ المسؤول فورًا عن أي صنبور يسرّب.', 'استخدم كوبًا عند غسل الأسنان.', 'اسقِ النباتات في الصباح الباكر أو المساء.'],
+    en: ['Close taps fully after use.', 'Report any leaking tap to a staff member right away.', 'Use a cup when brushing your teeth.', 'Water plants early in the morning or in the evening.'] },
+  energy: { kw: ['electric', 'electricity', 'light', 'fan', 'energy', 'كهرباء', 'نور', 'أنوار', 'مروحة', 'مراوح', 'طاقة', 'لمبات'],
+    ar: ['أطفئ الأنوار والمراوح عند مغادرة الفصل.', 'استفد من ضوء الشمس وافتح الستائر.', 'افصل الشواحن بعد الانتهاء.', 'أبلغ عن المقابس والمصابيح المكسورة لأنها خطرة وتهدر الطاقة.'],
+    en: ['Switch off lights and fans when leaving the classroom.', 'Use daylight — open the curtains.', 'Unplug chargers when finished.', 'Report broken sockets and bulbs: they are dangerous and waste energy.'] },
+  sea: { kw: ['sea', 'coral', 'reef', 'beach', 'turtle', 'fish', 'بحر', 'شعاب', 'مرجان', 'شاطئ', 'سلحفاة', 'أسماك', 'سمك'],
+    ar: ['لا تترك أي مخلفات على الشاطئ.', 'لا تلمس الشعاب المرجانية ولا تقف عليها.', 'قلل استخدام الأكياس والزجاجات البلاستيكية لأنها تصل للبحر.', 'شارك في حملات تنظيف الشاطئ مع شخص بالغ.'],
+    en: ['Never leave litter on the beach.', 'Do not touch or stand on coral reefs.', 'Use fewer plastic bags and bottles — they end up in the sea.', 'Join a beach clean-up with an adult.'] },
+  reduce: { kw: ['reduce', 'less waste', 'زيرو', 'تقليل', 'قلل', 'أقلل', 'هدر'],
+    ar: ['استخدم زجاجة مياه وعلبة طعام قابلة لإعادة الاستخدام.', 'اكتب على وجهي الورقة.', 'أصلح الأشياء قبل استبدالها.', 'اشترِ ما تحتاجه فقط.'],
+    en: ['Use a reusable water bottle and lunch box.', 'Write on both sides of paper.', 'Repair things before replacing them.', 'Buy only what you need.'] },
+};
+
+const FOLLOW_IDEAS = ['idea', 'ideas', 'reuse', 'make', 'craft', 'فكرة', 'أفكار', 'افكار', 'أصنع', 'اعمل', 'استخدام'];
+const FOLLOW_MORE = ['more', 'why', 'how', 'else', 'what about', 'tell me', 'أكثر', 'كمان', 'ليه', 'لماذا', 'كيف', 'وماذا', 'طيب', 'زيادة', 'تاني'];
+
+const has = (text, list) => list.some((k) => text.includes(k));
+
+function createOfflineHelper() {
+  let lastTopic = null; // { kind: 'cat'|'topic', key }
+  let ideaIdx = 0;
+
+  function answer(question, lang) {
+    const q = question.toLowerCase();
+    const cat = Object.keys(KEYWORDS).find((c) => has(q, KEYWORDS[c]));
+    const topic = Object.keys(TOPICS).find((k) => has(q, TOPICS[k].kw));
+    const wantsIdeas = has(q, FOLLOW_IDEAS);
+
+    if (cat) { lastTopic = { kind: 'cat', key: cat }; ideaIdx = 0; return wantsIdeas ? ideasAnswer(cat, lang) : categoryAnswer(cat, lang); }
+    if (topic) { lastTopic = { kind: 'topic', key: topic }; return topicAnswer(topic, lang); }
+    if (lastTopic && (wantsIdeas || has(q, FOLLOW_MORE))) {
+      if (lastTopic.kind === 'cat') return wantsIdeas ? ideasAnswer(lastTopic.key, lang) : extraAnswer(lastTopic.key, lang);
+      return topicAnswer(lastTopic.key, lang);
+    }
+    return lang === 'ar'
+      ? 'أنا مساعد غير متصل بإجابات محدودة. اسألني عن: البلاستيك، الورق، الزجاج، المعادن، المخلفات العضوية، الإلكترونيات، الملابس، البطاريات، توفير الماء أو الكهرباء، أو حماية البحر الأحمر.'
+      : 'I am an offline helper with limited answers. Ask me about: plastic, paper, glass, metal, food waste, electronics, clothes, batteries, saving water or electricity, or protecting the Red Sea.';
+  }
+
+  function categoryAnswer(c, lang) {
+    const g = GUIDE[c];
+    const head = lang === 'ar' ? `${g.icon} ${g.name.ar} — كيف تجهزه:` : `${g.icon} ${g.name.en} — how to prepare it:`;
+    const disp = lang === 'ar' ? 'أين يذهب:' : 'Where it goes:';
+    const follow = lang === 'ar' ? 'اسألني "أعطني أفكارًا" لأفكار إعادة الاستخدام.' : 'Ask "give me ideas" for reuse ideas.';
+    return [head, ...g.prepare[lang].map((x) => '• ' + x), disp, ...g.disposal[lang].map((x) => '• ' + x), c === 'hazardous' ? '' : follow].filter(Boolean).join('\n');
+  }
+
+  function extraAnswer(c, lang) {
+    const g = GUIDE[c];
+    return [(lang === 'ar' ? '⚠️ تجنب: ' : '⚠️ Avoid: ') + g.avoid[lang], (lang === 'ar' ? '💡 نصيحة: ' : '💡 Tip: ') + g.tip[lang]].join('\n');
+  }
+
+  function ideasAnswer(c, lang) {
+    const list = ideasFor(c);
+    if (!list.length) return GUIDE[c].avoid[lang];
+    const idea = list[ideaIdx % list.length];
+    ideaIdx += 1;
+    return [`🎨 ${idea.title[lang]}`, (lang === 'ar' ? 'المواد: ' : 'Materials: ') + idea.materials[lang].join('، '),
+      ...idea.steps[lang].map((s, i) => `${i + 1}. ${s}`)].join('\n');
+  }
+
+  function topicAnswer(k, lang) {
+    return TOPICS[k][lang].map((x) => '• ' + x).join('\n');
+  }
+
+  return { answer, reset: () => { lastTopic = null; ideaIdx = 0; } };
+}
+
+return { createOfflineHelper };
+})();
+
+__m["js/map.js"] = (() => {
+
+const TILE = 256;
+const MAX_Z = 18, MIN_Z = 3;
+
+function project(lat, lng, z) {
+  const s = TILE * 2 ** z;
+  const sin = Math.sin((lat * Math.PI) / 180);
+  return { x: ((lng + 180) / 360) * s, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s };
+}
+function unproject(x, y, z) {
+  const s = TILE * 2 ** z;
+  const lng = (x / s) * 360 - 180;
+  const n = Math.PI - (2 * Math.PI * y) / s;
+  return { lat: (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lng };
+}
+
+function createMap(container, { center, zoom, onClick, onTileError, labels = {} }) {
+  container.classList.add('map');
+  container.setAttribute('dir', 'ltr');
+  const tiles = document.createElement('div'); tiles.className = 'map-tiles';
+  const markers = document.createElement('div'); markers.className = 'map-markers';
+  const ctrls = document.createElement('div'); ctrls.className = 'map-ctrls';
+  const attr = document.createElement('div'); attr.className = 'map-attr';
+  attr.innerHTML = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+  const zin = Object.assign(document.createElement('button'), { type: 'button', textContent: '+', className: 'map-btn' });
+  const zout = Object.assign(document.createElement('button'), { type: 'button', textContent: '−', className: 'map-btn' });
+  zin.setAttribute('aria-label', labels.zoomIn || 'Zoom in');
+  zout.setAttribute('aria-label', labels.zoomOut || 'Zoom out');
+  ctrls.append(zin, zout);
+  container.append(tiles, markers, ctrls, attr);
+
+  let c = { ...center };
+  let z = zoom;
+  let items = [];
+  let tileErrors = 0;
+
+  function size() { return { w: container.clientWidth || 320, h: container.clientHeight || 300 }; }
+
+  function render() {
+    const { w, h } = size();
+    const cp = project(c.lat, c.lng, z);
+    const ox = cp.x - w / 2, oy = cp.y - h / 2;
+    const n = 2 ** z;
+    tiles.textContent = '';
+    for (let tx = Math.floor(ox / TILE); tx <= Math.floor((ox + w) / TILE); tx++) {
+      for (let ty = Math.floor(oy / TILE); ty <= Math.floor((oy + h) / TILE); ty++) {
+        if (ty < 0 || ty >= n) continue;
+        const img = new Image(TILE, TILE);
+        img.alt = '';
+        img.draggable = false;
+        img.decoding = 'async';
+        img.style.left = `${tx * TILE - ox}px`;
+        img.style.top = `${ty * TILE - oy}px`;
+        img.onerror = () => { if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = `https://${'abcd'[(tx + ty) & 3]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${((tx % n) + n) % n}/${ty}.png`; return; } img.style.visibility = 'hidden'; tileErrors += 1; if (tileErrors === 1 && onTileError) onTileError(); };
+        img.src = `https://tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png`;
+        tiles.append(img);
+      }
+    }
+    markers.textContent = '';
+    for (const it of items) {
+      const p = project(it.lat, it.lng, z);
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'map-marker' + (it.kind ? ' ' + it.kind : '');
+      el.textContent = it.icon || '📍';
+      el.title = it.title || '';
+      el.setAttribute('aria-label', it.title || 'marker');
+      el.style.left = `${p.x - ox}px`;
+      el.style.top = `${p.y - oy}px`;
+      el.addEventListener('click', (e) => { e.stopPropagation(); it.onClick?.(); });
+      markers.append(el);
+    }
+  }
+
+  function setZoom(nz, anchor) {
+    nz = Math.max(MIN_Z, Math.min(MAX_Z, nz));
+    if (nz === z) return;
+    if (anchor) {
+      const { w, h } = size();
+      const cp = project(c.lat, c.lng, z);
+      const a = unproject(cp.x - w / 2 + anchor.x, cp.y - h / 2 + anchor.y, z);
+      const ap = project(a.lat, a.lng, nz);
+      c = unproject(ap.x - anchor.x + w / 2, ap.y - anchor.y + h / 2, nz);
+    }
+    z = nz;
+    render();
+  }
+
+  zin.addEventListener('click', (e) => { e.stopPropagation(); setZoom(z + 1); });
+  zout.addEventListener('click', (e) => { e.stopPropagation(); setZoom(z - 1); });
+
+  let drag = null;
+  container.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.map-btn,.map-marker,.map-attr')) return;
+    drag = { x: e.clientX, y: e.clientY, moved: 0, start: project(c.lat, c.lng, z) };
+    container.setPointerCapture?.(e.pointerId);
+  });
+  container.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+    if (drag.moved > 4) { c = unproject(drag.start.x - dx, drag.start.y - dy, z); render(); }
+  });
+  container.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const wasClick = drag.moved <= 4;
+    drag = null;
+    if (wasClick && onClick && !e.target.closest('.map-btn,.map-marker,.map-attr')) {
+      const r = container.getBoundingClientRect();
+      const { w, h } = size();
+      const cp = project(c.lat, c.lng, z);
+      onClick(unproject(cp.x - w / 2 + (e.clientX - r.left), cp.y - h / 2 + (e.clientY - r.top), z));
+    }
+  });
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = container.getBoundingClientRect();
+    setZoom(z + (e.deltaY < 0 ? 1 : -1), { x: e.clientX - r.left, y: e.clientY - r.top });
+  }, { passive: false });
+  container.addEventListener('keydown', (e) => {
+    const step = 80; const cp = project(c.lat, c.lng, z);
+    const map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (map[e.key]) { e.preventDefault(); c = unproject(cp.x + map[e.key][0], cp.y + map[e.key][1], z); render(); }
+    if (e.key === '+' || e.key === '=') setZoom(z + 1);
+    if (e.key === '-') setZoom(z - 1);
+  });
+  container.tabIndex = 0;
+
+  const ro = new ResizeObserver(() => render());
+  ro.observe(container);
+  render();
+
+  return {
+    setMarkers(list) { items = list; render(); },
+    setView(nc, nz) { c = { ...nc }; if (nz) z = nz; render(); },
+    getView: () => ({ center: { ...c }, zoom: z }),
+    destroy() { ro.disconnect(); },
+  };
+}
+
+return { createMap };
+})();
+
+__m["js/app.js"] = (() => {
+const { t, L, setLang, getLang, fmtDate, fmtDuration } = __m["js/i18n.js"];
+const { h, toast, modal, confirmDialog, list, spinner } = __m["js/ui.js"];
+const { api, getAIConfig, setAIConfig, clearAIConfig, HAS_EMBEDDED, testAI } = __m["js/api.js"];
+const store = __m["js/store.js"];
+const { CATEGORIES, GUIDE } = __m["js/data/recycling.js"];
+const { IDEAS, ideasFor, ideaById } = __m["js/data/ideas.js"];
+const { CHALLENGES, ACHIEVEMENTS, computeStats, challengeProgress } = __m["js/data/challenges.js"];
+const { DEMO_SAMPLES, demoSampleById } = __m["js/data/demo.js"];
+const { KNOWN_PLACES, DEFAULT_CENTER, PLACE_TYPES, directionsUrl } = __m["js/data/places.js"];
+const { createOfflineHelper } = __m["js/fallback-assistant.js"];
+const { createMap } = __m["js/map.js"];
+
+
+
+
+
+
+
+
+
+
+
+
+const $view = () => document.getElementById('view');
+let aiStatus = null;           // last /api/status response
+let aiStatusAt = 0;
+let cleanup = [];              // per-view teardown callbacks
+const helper = createOfflineHelper();
+
+function applySettings() {
+  const s = store.getState().settings;
+  setLang(s.lang);
+  document.documentElement.dataset.theme = s.theme;
+  document.documentElement.dataset.text = s.textSize;
+  document.title = t('appName');
+}
+
+async function refreshAIStatus(force = false) {
+  if (!force && aiStatus && Date.now() - aiStatusAt < 15000) return aiStatus;
+  const res = navigator.onLine ? await api.status() : { ok: false, error: { code: 'NETWORK' } };
+  aiStatus = res.ok ? res.ai : { error: res.error || { code: 'NETWORK' } };
+  aiStatusAt = Date.now();
+  document.dispatchEvent(new CustomEvent('ai-status'));
+  return aiStatus;
+}
+
+const NAV = [
+  ['home', '🏠', 'navHome'], ['scan', '📷', 'navScan'], ['guide', '📘', 'navGuide'],
+  ['ideas', '🎨', 'navIdeas'], ['assistant', '💬', 'navAssistant'], ['more', '☰', 'navMore'],
+];
+
+function renderShell() {
+  const app = document.getElementById('app');
+  app.textContent = '';
+  app.append(
+    h('a', { class: 'skip', href: '#view' }, 'Skip to content'),
+    h('header', { class: 'topbar' },
+      h('a', { class: 'brand', href: '#/home', 'aria-label': t('appName') },
+        h('img', { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMxZjhhNWIiLz48cGF0aCBkPSJNMzIgMTJjMTAgNiAxNiAxNCAxNiAyNGExNiAxNiAwIDAgMS0zMiAwYzAtMTAgNi0xOCAxNi0yNHoiIGZpbGw9IiM4ZmUwYTgiLz48cGF0aCBkPSJNMzIgMjB2MzBNMzIgMzRsLTgtN00zMiA0MGw4LTciIHN0cm9rZT0iIzE0NWMzYyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjE4IiByPSI2IiBmaWxsPSIjMmI4YmQ2Ii8+PHBhdGggZD0iTTQzIDE4aDZNNDYgMTV2NiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvc3ZnPgo=', alt: '', width: 34, height: 34 }), h('span', {}, t('appName'))),
+      h('div', { class: 'top-actions' },
+        h('span', { id: 'net', class: 'net', role: 'status' }),
+        h('span', { id: 'syncbadge', class: 'syncbadge', 'aria-hidden': 'true' }),
+        h('button', { class: 'btn btn-small', id: 'langBtn', 'data-testid': 'lang-toggle', onclick: toggleLang }, t('langToggle')))),
+    h('main', { id: 'view', tabindex: '-1' }),
+    h('nav', { class: 'bottomnav', 'aria-label': 'Main' },
+      NAV.map(([r, icon, key]) => h('a', { href: `#/${r}`, 'data-route': r }, h('span', { class: 'ni', 'aria-hidden': 'true' }, icon), h('span', { class: 'nl' }, t(key))))),
+    h('div', { id: 'toasts', class: 'toasts', 'aria-live': 'polite' }),
+  );
+  updateOnline();
+  updateSyncBadge();
+}
+
+function toggleLang() {
+  store.mutate((s) => { s.settings.lang = s.settings.lang === 'ar' ? 'en' : 'ar'; });
+  applySettings();
+  renderShell();
+  route();
+}
+
+function updateOnline() {
+  const el = document.getElementById('net');
+  if (!el) return;
+  const on = navigator.onLine;
+  el.className = 'net ' + (on ? 'on' : 'off');
+  el.textContent = on ? '● ' + t('online') : '● ' + t('offline');
+  if (on) refreshAIStatus(true);
+  else {
+    aiStatus = { error: { code: 'NETWORK' } }; aiStatusAt = Date.now();
+    document.dispatchEvent(new CustomEvent('ai-status'));
+  }
+}
+
+function updateSyncBadge() {
+  const el = document.getElementById('syncbadge');
+  if (!el) return;
+  const st = store.syncInfo.status;
+  el.textContent = st === 'ok' ? '☁️✓' : st === 'error' ? '☁️!' : st === 'pending' ? '☁️…' : '';
+  el.title = st;
+}
+
+const ROUTES = {
+  home: renderHome, scan: renderScan, guide: renderGuide, ideas: renderIdeas, assistant: renderAssistant,
+  more: renderMore, map: renderMap, challenges: renderChallenges, achievements: renderAchievements,
+  saved: renderSaved, profile: renderProfile, settings: renderSettings,
+};
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = raw.split('?');
+  const parts = path.split('/').filter(Boolean);
+  return { name: parts[0] || 'home', arg: parts[1] ? decodeURIComponent(parts[1]) : null, query: new URLSearchParams(qs || '') };
+}
+
+function route() {
+  cleanup.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
+  cleanup = [];
+  const r = parseHash();
+  const fn = ROUTES[r.name] || renderHome;
+  const view = $view();
+  view.textContent = '';
+  fn(view, r);
+  const navName = ['map', 'challenges', 'achievements', 'saved', 'profile', 'settings'].includes(r.name) ? 'more' : r.name;
+  document.querySelectorAll('.bottomnav a').forEach((a) => {
+    const active = a.dataset.route === navName;
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+}
+
+const pageHead = (title, backTo) => h('div', { class: 'pagehead' },
+  backTo ? h('a', { class: 'back', href: backTo, 'aria-label': t('back') }, getLang() === 'ar' ? '→' : '←') : null,
+  h('h1', {}, title));
+
+function renderHome(view) {
+  const st = store.getState();
+  const stats = computeStats(st);
+  const name = st.profile.name;
+  view.append(
+    h('section', { class: 'hero' },
+      h('h1', {}, name ? t('homeHello', { name }) : t('homeHelloAnon')),
+      h('p', {}, t('tagline')),
+      h('a', { class: 'btn btn-primary btn-big', href: '#/scan', 'data-testid': 'home-scan' }, '📷 ' + t('homeScanCta')),
+      h('p', { class: 'muted small' }, t('homeScanDesc'))),
+    h('section', { class: 'card' },
+      h('h2', {}, t('homeStats')),
+      h('div', { class: 'stats' },
+        stat(stats.points, t('statPoints')), stat(stats.scans, t('statScans')),
+        stat(stats.completedChallenges, t('statChallenges')), stat(Object.keys(st.achievements).length, t('statBadges')))),
+    h('section', {},
+      h('h2', {}, t('homeQuick')),
+      h('div', { class: 'tiles' },
+        tile('#/guide', '📘', t('guideTitle')), tile('#/ideas', '🎨', t('navIdeas')), tile('#/assistant', '💬', t('assistantTitle')),
+        tile('#/map', '🗺️', t('navMap')), tile('#/challenges', '🏁', t('navChallenges')), tile('#/achievements', '🏆', t('navAchievements')))),
+    h('section', { class: 'card' },
+      h('h2', {}, t('recentActivity')),
+      st.activity.length
+        ? h('ul', { class: 'activity' }, st.activity.slice(-6).reverse().map((a) => h('li', {}, h('span', {}, activityLabel(a)), h('time', { class: 'muted small' }, fmtDate(a.at)))))
+        : h('p', { class: 'muted' }, t('noActivity'))),
+  );
+}
+const stat = (n, label) => h('div', { class: 'stat' }, h('strong', {}, String(n)), h('span', {}, label));
+const tile = (href, icon, label) => h('a', { class: 'tile', href }, h('span', { class: 'ti', 'aria-hidden': 'true' }, icon), h('span', {}, label));
+
+function activityLabel(a) {
+  const map = {
+    'scan-ai': ['🤖', 'aiBadge'], 'scan-demo': ['🧪', 'modeDemo'], save: ['⭐', 'ideaSaved'], unsave: ['✖', 'ideaRemoved'],
+    join: ['🏁', 'joined'], log: ['✅', 'logStep'], chat: ['💬', 'assistantTitle'], place: ['📍', 'addPlace'], data: ['🧹', 'dataMgmt'],
+  };
+  const [icon, key] = map[a.type] || ['•', null];
+  return `${icon} ${key ? t(key) : a.type}${a.detail ? ' — ' + a.detail : ''}`;
+}
+
+function ideaKey(v) { return v.source === 'builtin' ? v.id : 'ai:' + hashStr(normTitle(v.title)); }
+function normTitle(s) { return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+function hashStr(s) { let x = 5381; for (const ch of s) x = ((x << 5) + x + ch.codePointAt(0)) >>> 0; return x.toString(36); }
+
+function builtinView(idea) {
+  return { id: idea.id, source: 'builtin', category: idea.category, title: L(idea.title), materials: L(idea.materials), steps: L(idea.steps), tip: L(idea.tip), minutes: idea.minutes, difficulty: idea.difficulty };
+}
+
+function toggleSave(v) {
+  const key = ideaKey(v);
+  const saved = Boolean(store.getState().savedIdeas[key]);
+  store.mutate((s) => {
+    if (saved) delete s.savedIdeas[key];
+    else s.savedIdeas[key] = v.source === 'builtin'
+      ? { id: key, source: 'builtin', category: v.category, savedAt: new Date().toISOString() }
+      : { id: key, source: 'ai', category: v.category, title: v.title, materials: v.materials, steps: v.steps, tip: v.tip || '', lang: getLang(), provider: v.provider || '', savedAt: new Date().toISOString() };
+  }, { activity: { type: saved ? 'unsave' : 'save', detail: v.title } });
+  toast(saved ? t('ideaRemoved') : t('ideaSaved'), saved ? 'info' : 'success');
+  return !saved;
+}
+
+function ideaCard(v) {
+  const key = ideaKey(v);
+  const isSaved = () => Boolean(store.getState().savedIdeas[key]);
+  const btn = h('button', { class: 'icon-btn save-btn', 'data-testid': 'save-idea', 'aria-pressed': String(isSaved()), 'aria-label': t('saveIdea'),
+    onclick: () => { const now = toggleSave(v); btn.setAttribute('aria-pressed', String(now)); btn.textContent = now ? '★' : '☆'; } }, isSaved() ? '★' : '☆');
+  const g = GUIDE[v.category];
+  return h('article', { class: 'idea', 'data-idea': key },
+    h('header', {},
+      h('div', {},
+        h('span', { class: `src ${v.source === 'ai' ? 'src-ai' : v.source === 'demo' ? 'src-demo' : 'src-builtin'}` },
+          v.source === 'ai' ? '🤖 ' + t('srcAI') : v.source === 'demo' ? '🧪 DEMONSTRATION DATA' : '📗 ' + t('srcBuiltin')),
+        h('h3', {}, v.title)),
+      btn),
+    h('div', { class: 'meta muted small' },
+      g ? `${g.icon} ${L(g.name)}` : '',
+      v.minutes ? ' · ⏱ ' + t('minutes', { n: v.minutes }) : '',
+      v.difficulty ? ' · ' + t('diff_' + v.difficulty) : ''),
+    v.materials?.length ? [h('h4', {}, t('materials')), list(v.materials)] : null,
+    v.steps?.length ? [h('h4', {}, t('steps')), list(v.steps, 'ol')] : null,
+    v.tip ? h('p', { class: 'tip' }, '💡 ' + v.tip) : null);
+}
+
+function renderScan(view) {
+  const st = store.getState();
+  let mode = st.settings.scannerMode;
+  let imageData = null; // data URL (JPEG) for real AI
+  let stream = null;
+  cleanup.push(() => stopCamera());
+
+  const statusLine = h('p', { class: 'ai-status', role: 'status' });
+  const body = h('div');
+  const tabs = h('div', { class: 'seg', role: 'tablist' },
+    h('button', { role: 'tab', 'data-testid': 'mode-ai', onclick: () => setMode('ai') }, '🤖 ' + t('modeAI')),
+    h('button', { role: 'tab', 'data-testid': 'mode-demo', onclick: () => setMode('demo') }, '🧪 ' + t('modeDemo')));
+  view.append(pageHead(t('scanTitle')), tabs, body);
+
+  function setMode(m) {
+    mode = m;
+    stopCamera();
+    [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String((i === 0) === (m === 'ai'))));
+    body.textContent = '';
+    if (m === 'ai') renderAI(); else renderDemo();
+  }
+
+  function updateStatus() {
+    const v = aiStatus?.vision;
+    if (!aiStatus) { statusLine.textContent = t('aiStatusChecking'); statusLine.className = 'ai-status'; return; }
+    if (aiStatus.error) { statusLine.textContent = '⚠️ ' + errText(aiStatus.error); statusLine.className = 'ai-status warn'; return; }
+    if (v.available) { statusLine.textContent = '✅ ' + t('aiStatusReady', { model: `${v.provider} · ${v.model}` }); statusLine.className = 'ai-status ok'; }
+    else { statusLine.textContent = '⚠️ ' + errText(v); statusLine.className = 'ai-status warn'; }
+  }
+  const onStatus = () => updateStatus();
+  document.addEventListener('ai-status', onStatus);
+  cleanup.push(() => document.removeEventListener('ai-status', onStatus));
+
+  function renderAI() {
+    updateStatus();
+    refreshAIStatus();
+    const preview = h('div', { class: 'preview', 'aria-live': 'polite' }, h('p', { class: 'muted' }, '🖼️'));
+    const result = h('div', { class: 'result-area' });
+    const fileIn = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/*', class: 'sr-only', id: 'fileIn', 'data-testid': 'file-input',
+      onchange: (e) => { const f = e.target.files?.[0]; if (f) loadFile(f); e.target.value = ''; } });
+    const camIn = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr-only', id: 'camIn',
+      onchange: (e) => { const f = e.target.files?.[0]; if (f) loadFile(f); e.target.value = ''; } });
+    const analyzeBtn = h('button', { class: 'btn btn-primary btn-big', disabled: true, 'data-testid': 'analyze', onclick: analyze }, '🔍 ' + t('analyze'));
+
+    body.append(statusLine,
+      h('div', { class: 'row' },
+        h('label', { class: 'btn', for: 'fileIn', tabindex: '0', onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } } }, '📁 ' + t('upload')),
+        h('button', { class: 'btn', 'data-testid': 'camera', onclick: openCamera }, '📷 ' + t('camera')),
+        fileIn, camIn),
+      preview, analyzeBtn, result);
+
+    async function loadFile(file) {
+      if (!file.type.startsWith('image/')) { toast(t('err_UNSUPPORTED_TYPE'), 'error'); return; }
+      if (file.size > 20 * 1024 * 1024) { toast(t('err_TOO_LARGE'), 'error'); return; }
+      try {
+        imageData = await downscale(file);
+        showPreview(imageData);
+      } catch {
+        toast(t('err_BAD_IMAGE'), 'error');
+      }
+    }
+    function showPreview(src) {
+      stopCamera();
+      preview.textContent = '';
+      preview.append(h('img', { src, alt: t('resItem') }));
+      analyzeBtn.disabled = false;
+      result.textContent = '';
+    }
+
+    async function openCamera() {
+      if (!navigator.mediaDevices?.getUserMedia || !/^https?:$/.test(location.protocol) || matchMedia('(pointer: coarse)').matches) { camIn.click(); return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      } catch (err) {
+        toast(t('cameraDenied'), 'error'); camIn.click(); // fall back to the system camera / picker
+        return;
+      }
+      const video = h('video', { autoplay: true, playsinline: true, muted: true });
+      video.srcObject = stream;
+      preview.textContent = '';
+      preview.append(video, h('button', { class: 'btn btn-primary capture', 'data-testid': 'capture', onclick: () => {
+        const c = document.createElement('canvas');
+        const scale = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
+        c.width = Math.round(video.videoWidth * scale); c.height = Math.round(video.videoHeight * scale);
+        c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+        imageData = c.toDataURL('image/jpeg', 0.85);
+        showPreview(imageData);
+      } }, '📸 ' + t('capture')));
+      analyzeBtn.disabled = true;
+    }
+
+    async function analyze() {
+      if (!imageData) return;
+      analyzeBtn.disabled = true;
+      result.textContent = '';
+      result.append(spinner(t('analyzing')));
+      const res = await api.scan(imageData, getLang());
+      result.textContent = '';
+      analyzeBtn.disabled = false;
+      if (res.ok && res.source === 'ai') {
+        const r = res.result;
+        store.mutate((s) => { s.counters.realScans += 1; }, { activity: { type: 'scan-ai', detail: r.item } });
+        result.append(renderResult({
+          source: 'ai', provider: res.provider, model: res.model, item: r.item, material: r.material, category: r.category,
+          recyclable: r.recyclable, steps: r.recyclingSteps, disposal: r.disposal, safetyNote: r.safetyNote,
+          notWaste: !r.isWasteItem, unclearReason: r.unclearReason,
+          ideas: r.reuseIdeas.map((i) => ({ ...i, source: 'ai', category: r.category, provider: res.provider })),
+        }));
+      } else {
+        result.append(errorCard(res.error, { onDemo: () => setMode('demo'), onRetry: analyze }));
+        refreshAIStatus(true);
+      }
+    }
+  }
+
+  function renderDemo() {
+    const result = h('div', { class: 'result-area' });
+    const fileIn = h('input', { type: 'file', accept: 'image/*', class: 'sr-only', id: 'demoFile', onchange: (e) => { e.target.value = ''; toast(t('demoOnlySamples'), 'info'); } });
+    body.append(
+      h('div', { class: 'demo-banner', role: 'note' }, '🧪 ' + t('demoBanner')),
+      h('h2', {}, t('demoPick')),
+      h('div', { class: 'samples' }, DEMO_SAMPLES.map((s) => h('button', { class: 'sample', 'data-testid': `sample-${s.id}`, onclick: () => runDemo(s.id) },
+        h('img', { src: s.image, alt: L(s.item), width: 96, height: 96 }), h('span', {}, L(s.item))))),
+      h('p', { class: 'muted small' }, t('demoOnlySamples'), ' ', h('label', { for: 'demoFile', class: 'linklike' }, t('upload')), fileIn),
+      result);
+
+    function runDemo(id) {
+      const s = demoSampleById(id);
+      const g = GUIDE[s.category];
+      store.mutate((st) => { st.counters.demoScans += 1; }, { activity: { type: 'scan-demo', detail: L(s.item) } });
+      result.textContent = '';
+      result.append(renderResult({
+        source: 'demo', item: L(s.item), material: L(s.material), category: s.category, recyclable: s.recyclable,
+        steps: L(g.prepare), disposal: L(g.disposal), safetyNote: s.category === 'hazardous' ? L(g.avoid) : null,
+        ideas: ideasFor(s.category).slice(0, 2).map((i) => ({ ...builtinView(i), source: 'builtin' })), image: s.image,
+      }));
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  setMode(mode);
+}
+
+async function downscale(file, max = 1280) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); // flatten transparency for JPEG
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function stopCamera() {
+  document.querySelectorAll('video').forEach((v) => { v.srcObject?.getTracks?.().forEach((tr) => tr.stop()); v.srcObject = null; });
+}
+
+function recLabel(r) { return { yes: t('recYes'), partly: t('recPartly'), special: t('recSpecial'), no: t('recNo') }[r] || '—'; }
+
+function renderResult(r) {
+  const g = GUIDE[r.category];
+  const isDemo = r.source === 'demo';
+  const card = h('section', { class: `result card ${isDemo ? 'is-demo' : 'is-ai'}`, 'data-testid': isDemo ? 'demo-result' : 'ai-result' },
+    isDemo ? h('div', { class: 'demo-banner', role: 'note' }, '🧪 ' + t('demoBanner')) : h('div', { class: 'ai-banner' }, `🤖 ${t('aiBadge')} — ${t('by')} ${r.provider} · ${r.model}`),
+    r.notWaste ? h('p', { class: 'warn-box' }, '⚠️ ' + t('resNotWaste') + (r.unclearReason ? ' ' + r.unclearReason : '')) : null,
+    h('dl', { class: 'facts' },
+      h('dt', {}, t('resItem')), h('dd', {}, r.item || '—'),
+      h('dt', {}, t('resMaterial')), h('dd', {}, r.material || '—'),
+      h('dt', {}, t('resCategory')), h('dd', {}, g ? `${g.icon} ${L(g.name)}` : t('catOther')),
+      h('dt', {}, t('resRecyclable')), h('dd', {}, recLabel(r.recyclable)),
+      h('dt', {}, t('resConfidence')), h('dd', { class: 'muted small' }, isDemo ? '—' : t('confNA'))),
+    r.safetyNote ? h('p', { class: 'warn-box' }, '⚠️ ' + t('resSafety') + ': ' + r.safetyNote) : null,
+    r.steps?.length ? [h('h3', {}, t('resSteps')), list(r.steps, 'ol')] : null,
+    r.disposal?.length ? [h('h3', {}, t('resDisposal')), list(r.disposal)] : null,
+    r.ideas?.length ? [h('h3', {}, t('resIdeas')), h('div', { class: 'ideas' }, r.ideas.map((i) => ideaCard(i)))] : null,
+    h('div', { class: 'row' },
+      g ? h('a', { class: 'btn', href: `#/guide/${r.category}` }, '📘 ' + t('openGuide')) : null,
+      g && r.category !== 'hazardous' ? h('a', { class: 'btn', href: `#/ideas/${r.category}?item=${encodeURIComponent(r.item || '')}` }, '🎨 ' + t('moreIdeasFor')) : null),
+    isDemo ? h('div', { class: 'demo-banner small', role: 'note' }, '🧪 ' + t('demoBanner')) : null);
+  return card;
+}
+
+function errText(e) {
+  if (!e) return t('err_generic');
+  const base = t('err_' + e.code) !== 'err_' + e.code ? t('err_' + e.code) : (e.message || t('err_generic'));
+  if (['RATE_LIMITED', 'QUOTA_DAILY', 'QUOTA_MONTHLY', 'LOCAL_RATE_LIMIT'].includes(e.code)) {
+    return base + ' ' + (e.retryKnown && e.retryAfterSeconds != null ? t('retryIn', { time: fmtDuration(e.retryAfterSeconds) }) : t('retryUnknown'));
+  }
+  return base;
+}
+
+function errorCard(err, { onDemo, onRetry, onOffline } = {}) {
+  const e = err || { code: 'NETWORK' };
+  const canRetryNow = !['RATE_LIMITED', 'QUOTA_DAILY', 'QUOTA_MONTHLY', 'INVALID_KEY', 'ACCESS_DENIED', 'MODEL_UNAVAILABLE', 'NOT_CONFIGURED', 'LOCAL_RATE_LIMIT'].includes(e.code);
+  return h('div', { class: 'error-card', role: 'alert', 'data-testid': 'error-card', 'data-code': e.code },
+    h('h3', {}, '⚠️ ' + t('errTitle')),
+    h('p', {}, errText(e)),
+    e.detail ? h('p', { class: 'muted small', dir: 'ltr' }, 'Details: ' + e.detail) : null,
+    h('div', { class: 'row' },
+      onRetry && canRetryNow ? h('button', { class: 'btn', onclick: onRetry }, '↻ ' + t('tryAgain')) : null,
+      onDemo ? h('button', { class: 'btn btn-primary', 'data-testid': 'use-demo', onclick: onDemo }, '🧪 ' + t('useDemoInstead')) : null,
+      onOffline ? h('button', { class: 'btn btn-primary', 'data-testid': 'use-offline', onclick: onOffline }, '📗 ' + t('useOfflineHelper')) : null));
+}
+
+function renderGuide(view, r) {
+  if (r.arg && GUIDE[r.arg]) return renderGuideDetail(view, r.arg);
+  view.append(pageHead(t('guideTitle')), h('p', { class: 'muted small' }, t('builtinNote')),
+    h('div', { class: 'cat-grid' }, CATEGORIES.map((c) => {
+      const g = GUIDE[c];
+      return h('a', { class: 'cat', href: `#/guide/${c}`, style: { '--c': g.color }, 'data-testid': `guide-${c}` },
+        h('span', { class: 'ci', 'aria-hidden': 'true' }, g.icon), h('strong', {}, L(g.name)), h('span', { class: 'muted small' }, recLabel(g.recyclable)));
+    })));
+}
+
+function renderGuideDetail(view, c) {
+  const g = GUIDE[c];
+  const ideas = ideasFor(c);
+  view.append(pageHead(`${g.icon} ${L(g.name)}`, '#/guide'),
+    h('section', { class: 'card', style: { borderTopColor: g.color } },
+      h('p', {}, h('strong', {}, t('resRecyclable') + ' '), recLabel(g.recyclable)),
+      h('h3', {}, t('guideExamples')), list(L(g.examples)),
+      h('h3', {}, t('guidePrepare')), list(L(g.prepare), 'ol'),
+      h('h3', {}, t('guideDisposal')), list(L(g.disposal)),
+      h('p', { class: 'warn-box' }, '⚠️ ' + t('guideAvoid') + ': ' + L(g.avoid)),
+      h('p', { class: 'tip' }, '💡 ' + L(g.tip)),
+      h('p', { class: 'muted small' }, t('builtinNote'))),
+    ideas.length ? h('a', { class: 'btn btn-primary', href: `#/ideas/${c}` }, '🎨 ' + t('guideIdeas')) : h('p', { class: 'warn-box' }, t('hazardNoIdeas')),
+    h('a', { class: 'btn', href: '#/map' }, '🗺️ ' + t('navMap')));
+}
+
+const SEEN_KEY = 'ecomind.ideas.session.v1';
+function ideaSession() {
+  try { return JSON.parse(sessionStorage.getItem(SEEN_KEY)) || { shown: {}, seenTitles: [] }; } catch { return { shown: {}, seenTitles: [] }; }
+}
+function saveIdeaSession(s) { try { sessionStorage.setItem(SEEN_KEY, JSON.stringify(s)); } catch { /* ignore */ } }
+
+function renderIdeas(view, r) {
+  const cat = r.arg && (GUIDE[r.arg]) ? r.arg : 'all';
+  const item = r.query.get('item') || '';
+  const sess = ideaSession();
+  sess.shown[cat] = sess.shown[cat] || [];
+  const listEl = h('div', { class: 'ideas', 'data-testid': 'ideas-list' });
+  const msg = h('div', { 'aria-live': 'polite' });
+  const moreBtn = h('button', { class: 'btn btn-primary btn-big', 'data-testid': 'show-more', onclick: showMore }, '✨ ' + t('showMore'));
+
+  view.append(pageHead(t('ideasTitle')),
+    h('div', { class: 'chips', role: 'tablist' },
+      h('a', { class: 'chip' + (cat === 'all' ? ' active' : ''), href: '#/ideas' }, t('allCats')),
+      CATEGORIES.map((c) => h('a', { class: 'chip' + (cat === c ? ' active' : ''), href: `#/ideas/${c}`, 'data-testid': `chip-${c}` }, `${GUIDE[c].icon} ${L(GUIDE[c].name)}`))),
+    cat === 'hazardous' ? h('p', { class: 'warn-box' }, t('hazardNoIdeas')) : h('div', {}, listEl, msg, moreBtn,
+      h('button', { class: 'btn btn-link', 'data-testid': 'reset-seen', onclick: () => { sess.shown[cat] = []; sess.seenTitles = []; saveIdeaSession(sess); route(); } }, '↺ ' + t('resetSeen'))));
+
+  if (cat === 'hazardous') return;
+
+  for (const ref of sess.shown[cat]) {
+    const v = ref.source === 'builtin' ? (ideaById(ref.id) && builtinView(ideaById(ref.id))) : ref;
+    if (v) listEl.append(ideaCard(v));
+  }
+  if (!sess.shown[cat].length) showMore();
+
+  function allShownIds() {
+    return new Set(Object.values(sess.shown).flat().filter((x) => x.source === 'builtin').map((x) => x.id));
+  }
+
+  async function showMore() {
+    msg.textContent = '';
+    const shownIds = allShownIds();
+    const pool = IDEAS.filter((i) => (cat === 'all' || i.category === cat) && !shownIds.has(i.id));
+    if (pool.length) {
+      const next = pool.slice(0, 3);
+      for (const i of next) { sess.shown[cat].push({ source: 'builtin', id: i.id }); listEl.append(ideaCard(builtinView(i))); }
+      saveIdeaSession(sess);
+      return;
+    }
+    if (cat === 'all') { msg.append(h('p', { class: 'muted' }, t('ideasExhausted'))); return; }
+    moreBtn.disabled = true;
+    msg.append(spinner(t('generatingIdeas')));
+    const exclude = [
+      ...IDEAS.filter((i) => i.category === cat).flatMap((i) => [i.title.ar, i.title.en]),
+      ...sess.seenTitles,
+    ];
+    const res = await api.generateIdeas(cat, item, exclude, getLang());
+    moreBtn.disabled = false;
+    msg.textContent = '';
+    if (!res.ok) {
+      msg.append(h('p', { class: 'muted' }, t('ideasExhausted')), h('p', { class: 'warn-box' }, t('ideasAiUnavailable') + ' ' + errText(res.error)));
+      return;
+    }
+    const seen = new Set(sess.seenTitles.map(normTitle));
+    const fresh = res.ideas.filter((i) => !seen.has(normTitle(i.title)));
+    if (!fresh.length) { msg.append(h('p', { class: 'muted' }, t('ideasNoNew'))); return; }
+    for (const i of fresh) {
+      const v = { ...i, source: 'ai', category: cat, provider: res.provider };
+      sess.seenTitles.push(i.title);
+      sess.shown[cat].push(v);
+      listEl.append(ideaCard(v));
+    }
+    saveIdeaSession(sess);
+  }
+}
+
+function renderSaved(view) {
+  const saved = Object.values(store.getState().savedIdeas).sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || ''));
+  view.append(pageHead(t('navSaved'), '#/more'));
+  if (!saved.length) { view.append(h('p', { class: 'empty', 'data-testid': 'saved-empty' }, t('savedEmpty'))); return; }
+  const wrap = h('div', { class: 'ideas', 'data-testid': 'saved-list' });
+  for (const s of saved) {
+    const v = s.source === 'builtin' ? (ideaById(s.id) ? builtinView(ideaById(s.id)) : null) : s;
+    if (!v) continue;
+    const card = ideaCard(v);
+    card.append(h('p', { class: 'muted small' }, t('savedAt', { date: fmtDate(s.savedAt) })),
+      h('button', { class: 'btn btn-small', 'data-testid': 'remove-saved', onclick: () => { toggleSave(v); route(); } }, '🗑 ' + t('remove')));
+    wrap.append(card);
+  }
+  view.append(wrap);
+}
+
+const CHAT_KEY = 'ecomind.chat.v1';
+function renderAssistant(view) {
+  let chat;
+  try { chat = JSON.parse(sessionStorage.getItem(CHAT_KEY)) || null; } catch { chat = null; }
+  chat = chat || { mode: 'ai', messages: [] };
+  const saveChat = () => { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(chat)); } catch { /* ignore */ } };
+
+  const log = h('div', { class: 'chatlog', role: 'log', 'aria-live': 'polite', 'data-testid': 'chatlog' });
+  const input = h('textarea', { rows: 2, placeholder: t('chatPlaceholder'), 'aria-label': t('chatPlaceholder'), maxlength: 1500, 'data-testid': 'chat-input',
+    onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } } });
+  const sendBtn = h('button', { class: 'btn btn-primary', 'data-testid': 'chat-send', onclick: () => send() }, t('send'));
+  const modeSel = h('div', { class: 'seg' },
+    h('button', { 'data-testid': 'chat-mode-ai', onclick: () => setMode('ai') }, '🤖 ' + t('modeAIChat')),
+    h('button', { 'data-testid': 'chat-mode-offline', title: t('modeOffline'), onclick: () => setMode('offline') }, '📗 ' + t('modeOfflineShort')));
+  const modeNote = h('p', { class: 'muted small' });
+
+  view.append(pageHead(t('assistantTitle')), modeSel, modeNote, log,
+    h('div', { class: 'chips' }, ['sug1', 'sug2', 'sug3'].map((k) => h('button', { class: 'chip', onclick: () => send(t(k)) }, t(k)))),
+    h('div', { class: 'composer' }, input, sendBtn),
+    h('button', { class: 'btn btn-link', onclick: () => { chat.messages = []; helper.reset(); saveChat(); draw(); } }, '🗑 ' + t('clearChat')));
+
+  function setMode(m) {
+    chat.mode = m; saveChat();
+    modeNote.textContent = m === 'ai' ? '🤖 ' + t('modeAINote') : '📗 ' + t('modeOffline');
+    [...modeSel.children].forEach((b, i) => b.setAttribute('aria-pressed', String((i === 0) === (m === 'ai'))));
+  }
+
+  function bubble(m) {
+    if (m.role === 'user') return h('div', { class: 'msg user' }, m.content);
+    if (m.role === 'error') return errorCard(m.error, { onOffline: () => { setMode('offline'); toast(t('modeOffline')); }, onRetry: () => { chat.messages = chat.messages.filter((x) => x !== m); saveChat(); draw(); askAI(); } });
+    return h('div', { class: `msg bot ${m.source}`, 'data-source': m.source },
+      h('span', { class: 'msg-label' }, m.source === 'ai' ? `🤖 ${t('labelAI')} · ${m.provider || ''}` : '📗 ' + t('labelOffline')),
+      h('div', { class: 'msg-text' }, m.content));
+  }
+
+  function draw() {
+    log.textContent = '';
+    log.append(h('div', { class: 'msg bot welcome' }, t('chatWelcome')));
+    chat.messages.forEach((m) => log.append(bubble(m)));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function send(text) {
+    const q = (text ?? input.value).trim();
+    if (!q) return;
+    input.value = '';
+    chat.messages.push({ role: 'user', content: q });
+    store.mutate((s) => { s.counters.chatMessages += 1; }, { activity: { type: 'chat', detail: q.slice(0, 60) } });
+    saveChat(); draw();
+    if (chat.mode === 'offline') {
+      chat.messages.push({ role: 'assistant', source: 'offline', content: helper.answer(q, getLang()) });
+      saveChat(); draw();
+      return;
+    }
+    await askAI();
+  }
+
+  async function askAI() {
+    sendBtn.disabled = true;
+    const wait = spinner(t('thinking'));
+    log.append(wait); log.scrollTop = log.scrollHeight;
+    const ctx = chat.messages.filter((m) => m.role === 'user' || (m.role === 'assistant' && m.source === 'ai')).map((m) => ({ role: m.role, content: m.content }));
+    const res = await api.chat(ctx, getLang());
+    sendBtn.disabled = false;
+    wait.remove();
+    if (res.ok) chat.messages.push({ role: 'assistant', source: 'ai', provider: `${res.provider} · ${res.model}`, content: res.reply });
+    else chat.messages.push({ role: 'error', error: res.error });
+    saveChat(); draw();
+  }
+
+  setMode(chat.mode);
+  draw();
+}
+
+function renderMore(view) {
+  view.append(pageHead(t('navMore')),
+    h('div', { class: 'tiles' },
+      tile('#/map', '🗺️', t('navMap')), tile('#/challenges', '🏁', t('navChallenges')), tile('#/achievements', '🏆', t('navAchievements')),
+      tile('#/saved', '⭐', t('navSaved')), tile('#/profile', '👤', t('navProfile')), tile('#/settings', '⚙️', t('navSettings'))));
+}
+
+function renderMap(view) {
+  const mapEl = h('div', { class: 'mapbox', 'data-testid': 'map', 'aria-label': t('mapTitle') });
+  const notice = h('p', { class: 'muted small' }, t('mapHint'));
+  const mine = h('div');
+  let myPos = null;
+  view.append(pageHead(t('mapTitle'), '#/more'), notice, mapEl,
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', 'data-testid': 'my-location', onclick: locate }, '📍 ' + t('myLocation')),
+      h('button', { class: 'btn', onclick: nearMe }, '🔎 ' + t('nearMe'))),
+    h('h2', {}, t('myPlaces')), mine,
+    h('h2', {}, t('knownPlaces')),
+    h('div', { class: 'places' }, KNOWN_PLACES.map((p) => h('article', { class: 'card place' },
+      h('h3', {}, L(p.name)), h('p', {}, L(p.info)),
+      p.accepts.length ? h('p', { class: 'small' }, t('accepts') + ': ' + p.accepts.map((c) => GUIDE[c].icon + ' ' + L(GUIDE[c].name)).join('، ')) : null,
+      h('p', { class: 'muted small' }, t('verifyNote')),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn btn-small', href: directionsUrl(p), target: '_blank', rel: 'noopener' }, '🧭 ' + t('directions')),
+        p.website ? h('a', { class: 'btn btn-small', href: p.website, target: '_blank', rel: 'noopener' }, '🔗 ' + t('website')) : null)))));
+
+  const map = createMap(mapEl, {
+    center: DEFAULT_CENTER, zoom: DEFAULT_CENTER.zoom,
+    labels: { zoomIn: t('zoomIn'), zoomOut: t('zoomOut') },
+    onTileError: () => { notice.textContent = t('mapOffline'); notice.className = 'warn-box small'; },
+    onClick: (ll) => addPlaceDialog(ll),
+  });
+  cleanup.push(() => map.destroy());
+
+  function draw() {
+    const places = store.getState().places;
+    const markers = places.map((p) => ({ lat: p.lat, lng: p.lng, icon: '♻️', title: p.name, onClick: () => showPlace(p) }));
+    if (myPos) markers.push({ ...myPos, icon: '🔵', title: t('myLocation'), kind: 'me' });
+    map.setMarkers(markers);
+    mine.textContent = '';
+    if (!places.length) { mine.append(h('p', { class: 'muted' }, t('noPlaces'))); return; }
+    mine.append(h('div', { class: 'places' }, places.map((p) => h('article', { class: 'card place', 'data-testid': 'my-place' },
+      h('h3', {}, '♻️ ' + p.name), p.notes ? h('p', {}, p.notes) : null,
+      p.accepts.length ? h('p', { class: 'small' }, t('accepts') + ': ' + p.accepts.map((c) => GUIDE[c]?.icon + ' ' + L(GUIDE[c]?.name)).join('، ')) : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn btn-small', onclick: () => map.setView({ lat: p.lat, lng: p.lng }, 16) }, '🗺️'),
+        h('a', { class: 'btn btn-small', href: directionsUrl(p), target: '_blank', rel: 'noopener' }, '🧭 ' + t('directions')),
+        h('button', { class: 'btn btn-small', onclick: async () => {
+          if (await confirmDialog(t('remove') + ': ' + p.name + '?', { danger: true })) {
+            store.mutate((s) => { s.places = s.places.filter((x) => x.id !== p.id); }); draw();
+          }
+        } }, '🗑 ' + t('remove')))))));
+  }
+
+  function showPlace(p) {
+    const m = modal('♻️ ' + p.name, h('div', {}, p.notes ? h('p', {}, p.notes) : null, h('p', { class: 'muted small' }, `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`)), [
+      h('a', { class: 'btn btn-primary', href: directionsUrl(p), target: '_blank', rel: 'noopener' }, '🧭 ' + t('directions')),
+      h('button', { class: 'btn', onclick: () => m.close() }, t('close'))]);
+  }
+
+  function addPlaceDialog(ll) {
+    const name = h('input', { type: 'text', maxlength: 100, required: true, 'data-testid': 'place-name', id: 'pn' });
+    const notes = h('textarea', { rows: 2, maxlength: 300, id: 'pnotes' });
+    const checks = PLACE_TYPES.map((c) => h('label', { class: 'check' }, h('input', { type: 'checkbox', value: c }), `${GUIDE[c].icon} ${L(GUIDE[c].name)}`));
+    const m = modal(t('addPlace'), h('form', { class: 'form', onsubmit: (e) => { e.preventDefault(); save(); } },
+      h('label', { for: 'pn' }, t('placeName')), name,
+      h('label', { for: 'pnotes' }, t('placeNotes')), notes,
+      h('fieldset', {}, h('legend', {}, t('accepts')), h('div', { class: 'checks' }, checks)),
+      h('p', { class: 'muted small' }, `${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`)), [
+      h('button', { class: 'btn', onclick: () => m.close() }, t('cancel')),
+      h('button', { class: 'btn btn-primary', 'data-testid': 'place-save', onclick: save }, t('save'))]);
+    function save() {
+      const n = name.value.trim();
+      if (!n) { name.focus(); return; }
+      const accepts = checks.map((c) => c.querySelector('input')).filter((i) => i.checked).map((i) => i.value);
+      store.mutate((s) => { s.places.push({ id: 'p' + Date.now().toString(36), name: n, notes: notes.value.trim(), lat: ll.lat, lng: ll.lng, accepts }); },
+        { activity: { type: 'place', detail: n } });
+      m.close(); draw();
+    }
+  }
+
+  function locate() {
+    if (!navigator.geolocation) { toast(t('geoDenied'), 'error'); return; }
+    navigator.geolocation.getCurrentPosition((pos) => {
+      myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      map.setView(myPos, 15); draw();
+    }, () => toast(t('geoDenied'), 'error'), { enableHighAccuracy: true, timeout: 10000 });
+  }
+
+  function nearMe() {
+    const q = encodeURIComponent(getLang() === 'ar' ? 'إعادة تدوير' : 'recycling');
+    const ll = myPos || map.getView().center;
+    window.open(`https://www.google.com/maps/search/${q}/@${ll.lat},${ll.lng},14z`, '_blank', 'noopener');
+  }
+
+  draw();
+}
+
+function renderChallenges(view) {
+  const wrap = h('div', { class: 'challenges' });
+  view.append(pageHead(t('challengesTitle'), '#/more'), wrap);
+  function draw() {
+    const st = store.getState();
+    wrap.textContent = '';
+    for (const c of CHALLENGES) {
+      const entry = st.challenges[c.id];
+      const prog = entry ? challengeProgress(c, st) : 0;
+      const pct = Math.round((prog / c.target) * 100);
+      wrap.append(h('article', { class: 'card challenge' + (entry?.completedAt ? ' done' : ''), 'data-testid': `challenge-${c.id}` },
+        h('header', {}, h('span', { class: 'ci', 'aria-hidden': 'true' }, c.icon), h('div', {}, h('h3', {}, L(c.title)), h('p', { class: 'muted small' }, L(c.desc))),
+          h('span', { class: 'pts' }, t('points', { n: c.points }))),
+        entry ? h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(c.target), 'aria-valuenow': String(prog) },
+          h('span', { style: { width: pct + '%' } })) : null,
+        entry ? h('p', { class: 'small' }, `${prog} / ${c.target}`) : null,
+        c.type === 'auto' && entry && !entry.completedAt ? h('p', { class: 'muted small' }, t('autoTracked')) : null,
+        h('div', { class: 'row' },
+          !entry ? h('button', { class: 'btn btn-primary', 'data-testid': 'join', onclick: () => {
+            store.mutate((s) => { s.challenges[c.id] = { joinedAt: new Date().toISOString(), progress: 0, completedAt: null }; }, { activity: { type: 'join', detail: L(c.title) } });
+            draw();
+          } }, t('join')) : null,
+          entry && entry.completedAt ? h('span', { class: 'badge-done' }, t('completed')) : null,
+          entry && !entry.completedAt && c.type === 'manual' ? h('button', { class: 'btn btn-primary', 'data-testid': 'log', onclick: () => {
+            store.mutate((s) => { s.challenges[c.id].progress = Math.min(c.target, (s.challenges[c.id].progress || 0) + 1); }, { activity: { type: 'log', detail: L(c.title) } });
+            draw();
+          } }, '＋ ' + t('logStep')) : null)));
+    }
+  }
+  draw();
+}
+
+function renderAchievements(view) {
+  const st = store.getState();
+  view.append(pageHead(t('achTitle'), '#/more'),
+    h('div', { class: 'badges' }, ACHIEVEMENTS.map((a) => {
+      const got = st.achievements[a.id];
+      return h('article', { class: 'badge' + (got ? ' earned' : ''), 'data-testid': `ach-${a.id}`, 'data-earned': got ? '1' : '0' },
+        h('span', { class: 'bi', 'aria-hidden': 'true' }, got ? a.icon : '🔒'),
+        h('h3', {}, L(a.title)), h('p', { class: 'small' }, L(a.desc)),
+        h('p', { class: 'muted small' }, got ? t('earnedOn', { date: fmtDate(got.earnedAt) }) : t('locked')));
+    })));
+}
+
+function renderProfile(view) {
+  const st = store.getState();
+  const stats = computeStats(st);
+  const f = (id, label, val, max) => [h('label', { for: id }, label), h('input', { id, type: 'text', value: val || '', maxlength: max })];
+  const avatars = ['🌱', '🐢', '🐠', '🌍', '♻️', '🌊', '🦋', '🌻'];
+  let avatar = st.profile.avatar || '🌱';
+  const avWrap = h('div', { class: 'avatars', role: 'radiogroup', 'aria-label': t('avatar') });
+  const drawAv = () => { avWrap.textContent = ''; avatars.forEach((a) => avWrap.append(h('button', { type: 'button', role: 'radio', 'aria-checked': String(a === avatar), class: 'av' + (a === avatar ? ' sel' : ''), onclick: () => { avatar = a; drawAv(); } }, a))); };
+  drawAv();
+  const syncLine = h('p', { class: 'small', 'data-testid': 'sync-status' });
+  const drawSync = () => {
+    const s = store.syncInfo;
+    syncLine.textContent = !st.settings.sync ? t('syncOff') : s.status === 'ok' ? t('syncOk', { time: s.lastSync?.toLocaleTimeString() || '' }) : s.status === 'error' ? t('syncFail') : s.dirty ? t('syncPending') : '—';
+  };
+  const unsub = store.subscribe(() => drawSync());
+  cleanup.push(unsub);
+  drawSync();
+  const restoreIn = h('input', { type: 'text', id: 'restoreCode', placeholder: 'xxxxxxxx-xxxx-…', 'data-testid': 'restore-code' });
+
+  view.append(pageHead(t('profileTitle'), '#/more'),
+    h('section', { class: 'card profile-head' }, h('span', { class: 'big-av' }, avatar), h('div', {}, h('h2', {}, st.profile.name || '—'), h('p', { class: 'muted' }, [st.profile.school, st.profile.group].filter(Boolean).join(' · ')))),
+    h('section', { class: 'card' }, h('div', { class: 'stats' },
+      stat(stats.points, t('statPoints')), stat(stats.scans, t('statScans')), stat(stats.completedChallenges, t('statChallenges')), stat(Object.keys(st.achievements).length, t('statBadges')))),
+    h('form', { class: 'card form', 'data-testid': 'profile-form', onsubmit: (e) => {
+      e.preventDefault();
+      const v = (id) => e.target.querySelector('#' + id).value.trim();
+      store.mutate((s) => { s.profile = { name: v('pfName'), school: v('pfSchool'), group: v('pfGroup'), avatar }; });
+      toast(t('profileSaved'), 'success'); route();
+    } },
+      f('pfName', t('name'), st.profile.name, 60), f('pfSchool', t('school'), st.profile.school, 100), f('pfGroup', t('group'), st.profile.group, 60),
+      h('span', { class: 'label' }, t('avatar')), avWrap,
+      h('button', { class: 'btn btn-primary', type: 'submit', 'data-testid': 'profile-save' }, t('save'))),
+    h('section', { class: 'card' },
+      h('h2', {}, t('backupTitle')), h('p', { class: 'muted small' }, t('backupHelp')),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', 'data-testid': 'backup-export', onclick: () => {
+          const url = URL.createObjectURL(new Blob([store.exportState()], { type: 'application/json' }));
+          const a = h('a', { href: url, download: 'eco-mind-backup.json' });
+          document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+        } }, '⬇️ ' + t('backupExport')),
+        h('label', { class: 'btn' }, '⬆️ ' + t('backupImport'),
+          h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', 'data-testid': 'backup-import', onchange: async (e) => {
+            const f = e.target.files[0]; e.target.value = '';
+            if (!f) return;
+            let ok = false;
+            try { ok = f.size < 2e6 && store.importState(JSON.parse(await f.text())); } catch { ok = false; }
+            toast(ok ? t('backupOk') : t('backupFail'), ok ? 'success' : 'error');
+            if (ok) { applySettings(); renderShell(); route(); }
+          } })))));
+}
+
+function renderSettings(view) {
+  const st = store.getState();
+  const sel = (id, label, value, opts, onChange) => [h('label', { for: id }, label),
+    h('select', { id, 'data-testid': id, onchange: (e) => onChange(e.target.value) }, opts.map(([v, l]) => h('option', { value: v, selected: v === value }, l)))];
+  const set = (fn, rerenderShell = false) => { store.mutate(fn); applySettings(); if (rerenderShell) renderShell(); route(); };
+  const aiBox = h('div', { 'data-testid': 'ai-status-box' }, spinner(t('aiStatusChecking')));
+  refreshAIStatus(true).then((s) => {
+    aiBox.textContent = '';
+    if (s.error) { aiBox.append(h('p', { class: 'warn-box' }, errText(s.error))); return; }
+    for (const [k, v] of [['Scanner', s.vision], ['Assistant / Ideas', s.chat]]) {
+      aiBox.append(h('p', {}, h('strong', {}, k + ': '), v.available ? `✅ ${v.provider} · ${v.model}` : '⚠️ ' + errText(v) + (v.reason ? ` (${v.reason})` : '')));
+    }
+  });
+
+  view.append(pageHead(t('settingsTitle'), '#/more'),
+    h('section', { class: 'card form' },
+      sel('setLang', t('language'), st.settings.lang, [['ar', 'العربية'], ['en', 'English']], (v) => set((s) => { s.settings.lang = v; }, true)),
+      sel('setTheme', t('theme'), st.settings.theme, [['auto', t('themeAuto')], ['light', t('themeLight')], ['dark', t('themeDark')]], (v) => set((s) => { s.settings.theme = v; })),
+      sel('setScanner', t('defaultScanner'), st.settings.scannerMode, [['ai', t('modeAI')], ['demo', t('modeDemo')]], (v) => set((s) => { s.settings.scannerMode = v; })),
+      sel('setText', t('textSize'), st.settings.textSize, [['normal', t('textNormal')], ['large', t('textLarge')]], (v) => set((s) => { s.settings.textSize = v; })),
+      null),
+    HAS_EMBEDDED ? null : h('section', { class: 'card form', 'data-testid': 'ai-key-card' },
+      h('h2', {}, t('aiKeyTitle')), h('p', { class: 'muted small' }, t(HAS_EMBEDDED ? 'aiKeyHelpBuiltin' : 'aiKeyHelp')),
+      h('label', { for: 'aiProvider' }, t('aiKeyProvider')),
+      h('select', { id: 'aiProvider', 'data-testid': 'ai-provider' }, [['gemini', 'Google Gemini ★'], ['groq', 'Groq']].map(([v, l]) => h('option', { value: v, selected: v === (getAIConfig()?.provider || 'gemini') }, l))),
+      h('label', { for: 'aiKey' }, t('aiKeyLabel')),
+      h('input', { id: 'aiKey', type: 'password', autocomplete: 'off', spellcheck: 'false', dir: 'ltr', 'data-testid': 'ai-key', placeholder: getAIConfig() ? '••••••••' + getAIConfig().key.slice(-4) : 'AIza… / gsk_…' }),
+      h('p', { class: 'muted small' }, t('aiKeyPrivacy')),
+      h('p', { class: 'small' }, h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener' }, 'Google AI Studio ↗'), ' · ', h('a', { href: 'https://console.groq.com/keys', target: '_blank', rel: 'noopener' }, 'Groq ↗')),
+      h('pre', { id: 'aiTestOut', dir: 'ltr', class: 'small', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all', margin: '0' } }),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', 'data-testid': 'ai-test', onclick: async (e) => { const o = document.getElementById('aiTestOut'); e.target.disabled = true; o.textContent = '…'; try { o.textContent = await testAI(); } finally { e.target.disabled = false; } } }, '🔧 ' + t('aiTest')),
+        h('button', { class: 'btn btn-primary', type: 'button', 'data-testid': 'ai-key-save', onclick: () => {
+          const key = document.getElementById('aiKey').value.trim();
+          if (!key) { toast(t('aiKeyEmpty'), 'error'); return; }
+          setAIConfig(document.getElementById('aiProvider').value, key);
+          toast(t('aiKeySaved'), 'success'); route();
+        } }, t('aiKeySave')),
+        getAIConfig() ? h('button', { class: 'btn', type: 'button', 'data-testid': 'ai-key-remove', onclick: () => { clearAIConfig(); toast(t('aiKeyRemoved'), 'success'); route(); } }, t('aiKeyRemove')) : null)),
+    HAS_EMBEDDED ? null : h('section', { class: 'card' }, h('h2', {}, t('aiServiceStatus')), aiBox),
+    h('section', { class: 'card' }, h('h2', {}, t('dataMgmt')),
+      h('div', { class: 'stack' },
+        h('button', { class: 'btn', 'data-testid': 'clear-saved', onclick: async () => { if (await confirmDialog(t('confirmClearSaved'), { danger: true })) { store.clearSavedIdeas(); toast(t('done'), 'success'); } } }, '⭐ ' + t('clearSaved')),
+        h('button', { class: 'btn', 'data-testid': 'reset-progress', onclick: async () => { if (await confirmDialog(t('confirmReset'), { danger: true })) { store.resetProgress(); toast(t('done'), 'success'); } } }, '↺ ' + t('resetProgress')),
+        h('button', { class: 'btn', 'data-testid': 'restore-defaults', onclick: async () => { if (await confirmDialog(t('confirmDefaults'))) { store.restoreDefaultSettings(); applySettings(); renderShell(); route(); toast(t('done'), 'success'); } } }, '⚙️ ' + t('restoreDefaults')),
+        h('button', { class: 'btn btn-danger', 'data-testid': 'delete-all', onclick: async () => {
+          if (await confirmDialog(t('confirmDeleteAll'), { danger: true })) {
+            await store.deleteAllData();
+            try { sessionStorage.clear(); } catch { /* ignore */ }
+            applySettings(); renderShell(); location.hash = '#/home'; route(); toast(t('done'), 'success');
+          }
+        } }, '🗑 ' + t('deleteAll')))),
+    h('section', { class: 'card' }, h('h2', {}, t('about')), h('p', {}, t('aboutText'))));
+}
+
+store.load();
+applySettings();
+store.subscribe((news) => {
+  for (const n of news || []) {
+    if (n.kind === 'challenge') toast(t('challengeDone', { title: L(n.def.title) }), 'success');
+    if (n.kind === 'achievement') toast(`${n.def.icon} ${t('newBadge', { title: L(n.def.title) })}`, 'success');
+  }
+  updateSyncBadge();
+});
+renderShell();
+window.addEventListener('hashchange', route);
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+route();
+refreshAIStatus();
+store.syncNow();
+
+
+
+return {  };
+})();
+</script>
+</body>
+</html>
